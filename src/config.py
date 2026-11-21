@@ -1,7 +1,8 @@
 import numpy as np
 from types import SimpleNamespace
 
-def init_comon_params():
+def comon_values():
+
     # ====== ПАРАМЕТРЫ МОДЕЛИ ======
     # =====================================
 
@@ -71,7 +72,7 @@ def init_comon_params():
 
 def create_parameters_config() -> SimpleNamespace:
     """Создание конфигурации"""
-    comons = init_comon_params()
+    comons = comon_values()
 
     # ВЕКТОРЫ
     TIME_VECTOR = np.arange(comons["N"]) * comons["dt"]
@@ -106,7 +107,7 @@ def create_parameters_config() -> SimpleNamespace:
 # ========================
 
 
-def init_rng(main_seed: int = init_comon_params()["main_seed"]):
+def init_rng(main_seed: int = comon_values()["main_seed"]):
     """Инциализация стартового конфига"""
 
     parametrs = create_parameters_config()

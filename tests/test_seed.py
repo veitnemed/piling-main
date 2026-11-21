@@ -40,7 +40,7 @@ def test_full_experiment():
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
         parametr_name="snr",
-        stiring_func=steerings.calculate_stiring_matrix,
+        steering_func=steerings.approx_steering_matrix,
         parametr_values=configs1.snr_values,
     )
 
@@ -49,7 +49,7 @@ def test_full_experiment():
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
         parametr_name="snr",
-        stiring_func=steerings.calculate_stiring_matrix,
+        steering_func=steerings.approx_steering_matrix,
         parametr_values=configs2.snr_values,
     )
     assert np.array_equal(var_bartlett_vs_snr1, var_bartlett_vs_snr2) is True
@@ -69,7 +69,7 @@ def test_random_start_for_full_experement():
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
         parametr_name="snr",
-        stiring_func=steerings.calculate_stiring_matrix,
+        steering_func=steerings.approx_steering_matrix,
         parametr_values=configs1.snr_values,
         is_random_start = True 
     )
@@ -79,7 +79,7 @@ def test_random_start_for_full_experement():
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
         parametr_name="snr",
-        stiring_func=steerings.calculate_stiring_matrix,
+        steering_func=steerings.approx_steering_matrix,
         parametr_values=configs2.snr_values,
         is_random_start = True
     )

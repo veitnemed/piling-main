@@ -15,7 +15,7 @@ def estimate_athimut(phi_vector: np.ndarray, pseudospectrum: np.ndarray) -> floa
 
 def single_est(
     config_params: SimpleNamespace,
-    stiring_matrix: np.ndarray,
+    steering_matrix: np.ndarray,
     pseudospectrum_func: Callable,
     signal_func: Callable,
 ) -> float:
@@ -27,7 +27,7 @@ def single_est(
     )
 
     W = model.covariation_matrix(channel_matrix, config_params.N)
-    Energy_values = pseudospectrum_func(W, stiring_matrix)
+    Energy_values = pseudospectrum_func(W, steering_matrix)
     est = estimate_athimut(config_params.phi_vector, Energy_values)
     return est
 
@@ -41,11 +41,11 @@ def list_errors(
     config_params: SimpleNamespace,
     pseudospectrum_func: Callable,
     signal_func: Callable,
-    stiring_func: Callable,
+    steering_func: Callable,
 ) -> list:
     """Формирование списка ошибок для каждой реализации шума."""
 
-    dir_matrix = stiring_func(config_params)
+    dir_matrix = steering_func(config_params)
 
     return [
         single_error(
@@ -70,7 +70,7 @@ def stat_vs_params(
     config_params: SimpleNamespace,  # Вссе необходимые переменные
     pseudospectrum_func: Callable,
     signal_func: Callable,
-    stiring_func: Callable,
+    steering_func: Callable,
     parametr_name: str,
     parametr_values: np.ndarray | list,
     stat_func: Callable = calculate_variance,
@@ -102,7 +102,7 @@ def stat_vs_params(
             new_config,
             pseudospectrum_func,
             signal_func,
-            stiring_func,
+            steering_func,
         )
         result.append(stat_func(lst))
     return result

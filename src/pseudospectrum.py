@@ -1,9 +1,9 @@
 import numpy as np
 
-def exact_bartlett(W: np.ndarray, complex_stiring_matrix: np.ndarray) -> list:
+def exact_bartlett(W: np.ndarray, complex_steering_matrix: np.ndarray) -> list:
     """Расчёт энергетического спектра Бартлетта с комплексным вектором."""
     return np.sum(
-        (np.conj(complex_stiring_matrix) @ W) * complex_stiring_matrix, axis=1
+        (np.conj(complex_steering_matrix) @ W) * complex_steering_matrix, axis=1
     )
 
 
