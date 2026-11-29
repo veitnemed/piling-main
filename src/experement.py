@@ -87,7 +87,7 @@ def stat_vs_params(
         if is_random_start is True
         else deepcopy(config_params)
     )
-
+    
     for value in parametr_values:
 
         if is_CRN is True:
