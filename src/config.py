@@ -21,7 +21,7 @@ def comon_values():
     # ====== ПАРАМЕТРЫ КОНФИГУРАЦИИ ======
     # =====================================
 
-    REALISATION_COUNT =  500 # КОЛИЧЕСТВО РЕАЛИЗАЦИЙ ШУМА
+    REALISATION_COUNT =  50 # КОЛИЧЕСТВО РЕАЛИЗАЦИЙ ШУМА
     M = 3  # КОЛИЧЕСТВО ДАТЧИКОВ
     SNR = 0.5  # ОТНОШЕНИЕ СИГНАЛ/ШУМ
     BETTA_PULSE = 0.05  # ДЛИТЕЛЬНОСТЬ ИМПУЛЬСНОГО СИГНАЛА
@@ -86,6 +86,7 @@ def create_parameters_config() -> SimpleNamespace:
     SDN_VALUES = comons["A"] / np.sqrt(np.array(SNR_VALUES))
     PHI_VALUES = np.linspace(0, 2 * np.pi, 9, endpoint=True)
     FREQ_VALUES = np.linspace(1, 100, 25)
+    DURATION_VALUES = list(np.linspace(0.001, 0.005, 20))[::-1]
 
     return SimpleNamespace(
         time_vector=TIME_VECTOR,
@@ -94,6 +95,7 @@ def create_parameters_config() -> SimpleNamespace:
         sensor_values=SENSOR_VALUES,
         snr_values=SNR_VALUES,
         noise_level_values=NOISE_LEVEL_VALUES,
+        duration_values=DURATION_VALUES,
         radius_values=RADIUS_VALUES,
         sdn_values=SDN_VALUES,
         phi_values=PHI_VALUES,
