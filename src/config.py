@@ -6,7 +6,7 @@ def comon_values():
     # ====== ПАРАМЕТРЫ МОДЕЛИ ======
     # =====================================
 
-    N = 10000  # КОЛИЧЕСТВО ОТСЧЁТОВ
+    N = 10000 # КОЛИЧЕСТВО ОТСЧЁТОВ
     FS = 8800  # ЧАСТОТА ДИСКРЕТИЗАЦИИ
 
     DT = 1 / FS  # ШАГ ДИСКРЕТИЗАЦИИ
@@ -21,9 +21,9 @@ def comon_values():
     # ====== ПАРАМЕТРЫ КОНФИГУРАЦИИ ======
     # =====================================
 
-    REALISATION_COUNT =  50 # КОЛИЧЕСТВО РЕАЛИЗАЦИЙ ШУМА
+    REALISATION_COUNT =  500 # КОЛИЧЕСТВО РЕАЛИЗАЦИЙ ШУМА
     M = 3  # КОЛИЧЕСТВО ДАТЧИКОВ
-    SNR = 0.5  # ОТНОШЕНИЕ СИГНАЛ/ШУМ
+    SNR = 2  # ОТНОШЕНИЕ СИГНАЛ/ШУМ
     BETTA_PULSE = 0.05  # ДЛИТЕЛЬНОСТЬ ИМПУЛЬСНОГО СИГНАЛА
     F_GARMONIC =40# ЦЕНТРАЛЬНАЯ ЧАСТОТА ГАРМОНИЧЕСКОГО СИГНАЛА
     CENTER_PULSE = DURATION_ALL / 2  # ЦЕНТР ИМПУЛЬСНОГО СИГНАЛА
@@ -33,7 +33,7 @@ def comon_values():
     PHI_STEP = 0.001  # Шаг поиска угла 0.0003
     K = 0.5  # коэффицент для полосы решетки
 
-    RADIUS = 1  # РАДИУС РЕШЁТКИ АВП
+    RADIUS = 0.4  # РАДИУС РЕШЁТКИ АВП
 
     TARGET_PHI = np.pi / 3  # АЗИМУТ ПОД КОТОРЫМ ПРИХОДИТ ИСГНАЛ (ТО ЧТО ОЦЕНИВАЕМ)
     AMOUNT_PHI = int(2 * np.pi / PHI_STEP)  # Количество значений угла
@@ -86,7 +86,7 @@ def create_parameters_config() -> SimpleNamespace:
     SDN_VALUES = comons["A"] / np.sqrt(np.array(SNR_VALUES))
     PHI_VALUES = np.linspace(0, 2 * np.pi, 9, endpoint=True)
     FREQ_VALUES = np.linspace(1, 100, 25)
-    DURATION_VALUES = list(np.linspace(0.001, 0.005, 20))[::-1]
+    DURATION_VALUES = list(np.linspace(0.0001, 0.001, 40))[::-1]
 
     return SimpleNamespace(
         time_vector=TIME_VECTOR,
