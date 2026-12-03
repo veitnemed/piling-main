@@ -8,6 +8,7 @@ def comon_values():
 
     N = 10000 # КОЛИЧЕСТВО ОТСЧЁТОВ
     FS = 8800  # ЧАСТОТА ДИСКРЕТИЗАЦИИ
+    DPHI = 0.001  # Шаг поиска угла 0.0003
 
     DT = 1 / FS  # ШАГ ДИСКРЕТИЗАЦИИ
     DF = FS / N  # ШАГ ПО ЧАСТОНОЙ ОСИ
@@ -30,18 +31,18 @@ def comon_values():
 
     A = 0.1  # АМПЛИТУДА СИГНАЛА
     LORENTZ_P_MAX = 0.1 # параметр импульса
-    PHI_STEP = 0.001  # Шаг поиска угла 0.0003
     K = 0.5  # коэффицент для полосы решетки
 
     RADIUS = 0.4  # РАДИУС РЕШЁТКИ АВП
 
     TARGET_PHI = np.pi / 3  # АЗИМУТ ПОД КОТОРЫМ ПРИХОДИТ ИСГНАЛ (ТО ЧТО ОЦЕНИВАЕМ)
-    AMOUNT_PHI = int(2 * np.pi / PHI_STEP)  # Количество значений угла
+    AMOUNT_PHI = int(2 * np.pi / DPHI)  # Количество значений угла
     CONST_RADIAN = (np.pi / 180) ** 2
 
     return {
             "dt": DT,
             "df": DF,
+            "dphi": DPHI, 
             "snr": SNR,
             "M": M,
             "duration_all": DURATION_ALL,
@@ -79,6 +80,7 @@ def create_parameters_config() -> SimpleNamespace:
     FREQ_VECTOR = np.fft.fftshift(np.fft.fftfreq(comons["N"], d=1 / comons["fs"]))
     PHI_VECTOR = np.linspace(0, 2 * np.pi, comons["amount_phi"], endpoint=False)
     # ДИАПАЗОНЫ
+    
     SENSOR_VALUES = [1, 5, 7, 10, 12, 15, 17, 20]
     SNR_VALUES = np.linspace(0.5, 10, 10)
     NOISE_LEVEL_VALUES = comons["A"] / np.sqrt(SNR_VALUES)

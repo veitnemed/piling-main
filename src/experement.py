@@ -8,7 +8,7 @@ import src.config as config
 import src.model as model
 
 
-def estimate_athimut(phi_vector: np.ndarray, pseudospectrum: np.ndarray) -> float:
+def estimate_athimut(phi_vector: np.ndarray, pseudospectrum: np.ndarray) -> f0loat:
     """Определяем угол по максимум аргумента бартлета"""
     return phi_vector[np.argmax(pseudospectrum)]
 
