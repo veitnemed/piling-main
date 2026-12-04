@@ -23,7 +23,7 @@ def complex_steering_matrix(configs: SimpleNamespace) -> np.ndarray:
     """Рассчёт матрицы стиринг-векторов"""
     res = []
 
-    for phi in configs.phi_vector:
+    for phi in configs.source_vector:
         config_copy = copy(configs)
         config_copy.target_phi = phi
         taus = model.tau_array(config_copy)
@@ -41,6 +41,6 @@ def approx_steering_matrix(config_params: SimpleNamespace):
     return np.array(
         [
             approx_steering_vector(phi, config_params.M)
-            for phi in config_params.phi_vector
+            for phi in config_params.source_vector
         ]
     )

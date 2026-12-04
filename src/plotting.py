@@ -130,7 +130,7 @@ def mean_vs_param(
         f"{NAMING_DICT[parametr_name]}: {parametr_values[0]:.2f} "
         f"to {parametr_values[-1]:.2f} ({len(parametr_values)} points)\n"
     )
-    info += f"Search angles: {len(config_params['phi_vector'])}\n"
+    info += f"Search angles: {len(config_params['source_vector'])}\n"
     info += f"Noise realizations: {config_params['realisation_count']}\n"
     info += f"Seed: {config_params['main_seed']}\n"
     info += f"Computation time: {delta_time:.2f} s"
@@ -260,7 +260,7 @@ def variance_vs_param(
         f"{NAMING_DICT[parametr_name]}: {parametr_values[0]:.2f} "
         f"to {parametr_values[-1]:.2f} ({len(parametr_values)} points)\n"
     )
-    info += f"Search angles: {len(config_params['phi_vector'])}\n"
+    info += f"Search angles: {len(config_params['source_vector'])}\n"
     info += f"Noise realizations: {config_params['realisation_count']}\n"
     info += f"Seed: {config_params['main_seed']}\n"
     info += f"Computation time: {delta_time:.2f} s"

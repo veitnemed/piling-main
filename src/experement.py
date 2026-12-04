@@ -8,9 +8,9 @@ import src.config as config
 import src.model as model
 
 
-def estimate_athimut(phi_vector: np.ndarray, pseudospectrum: np.ndarray) -> f0loat:
+def estimate_athimut(source_vector: np.ndarray, pseudospectrum: np.ndarray) -> f0loat:
     """Определяем угол по максимум аргумента бартлета"""
-    return phi_vector[np.argmax(pseudospectrum)]
+    return source_vector[np.argmax(pseudospectrum)]
 
 
 def single_est(
@@ -28,7 +28,7 @@ def single_est(
 
     W = model.covariation_matrix(channel_matrix, config_params.N)
     Energy_values = pseudospectrum_func(W, steering_matrix)
-    est = estimate_athimut(config_params.phi_vector, Energy_values)
+    est = estimate_athimut(config_params.source_vector, Energy_values)
     return est
 
 
