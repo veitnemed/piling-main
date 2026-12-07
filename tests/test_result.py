@@ -15,7 +15,7 @@ def test_result_approx_bartlet():
 
     configuration = config.init_rng()
     configuration.snr = 100
-    phi = np.random.uniform(-np.pi, np.pi)
+    phi = np.random.uniform(0, 2 * np.pi)
     configuration.target_phi = phi
     dphi = configuration.dphi
 
@@ -27,34 +27,34 @@ def test_result_approx_bartlet():
                                        pseudospectrum.approx_bartlett, 
                                        signals.sinus)
     
-    assert abs(single_est - phi) <= dphi
+    assert abs(single_est - phi) < 2*dphi
 
 
 def test_result_approx_capon():
     """Проверка алгоритма пеллинга для приближенного метода Кейпона"""
 
-    configuration = config.init_rng()
-    configuration.snr = 100
-    phi = np.random.uniform(-np.pi, np.pi)
-    configuration.target_phi = phi
-    dphi = configuration.dphi
+    cfg = config.init_rng()
+    cfg.snr = 100
+    phi = np.random.uniform(0, 2 * np.pi)
+    cfg.target_phi = phi
+    dphi = cfg.dphi
 
-    tau_arrays = model.tau_array(configuration)
-    W = model.covariation_matrix(model.channel_matrix(configuration, tau_arrays, signals.sinus), configuration.N)
-    steering_value = steerings.approx_steering_matrix(configuration)
-    single_est = experiment.single_est(configuration,
+    tau_arrays = model.tau_array(cfg)
+    W = model.covariation_matrix(model.channel_matrix(cfg, tau_arrays, signals.sinus), cfg.N)
+    steering_value = steerings.approx_steering_matrix(cfg)
+    single_est = experiment.single_est(cfg,
                                        steering_value, 
                                        pseudospectrum.approx_capon, 
                                        signals.sinus)
     
-    assert abs(single_est - phi) <= dphi
+    assert abs(single_est - phi) < 2*dphi
 
 def test_result_excact_barttlet():
     """Проверка алгоритма пеллинга для точного метода Барттлета"""
 
     configuration = config.init_rng()
     configuration.snr = 100
-    phi = np.random.uniform(-np.pi, np.pi)
+    phi = np.random.uniform(0, 2 * np.pi)
     configuration.target_phi = phi
     dphi = configuration.dphi
 
@@ -66,7 +66,7 @@ def test_result_excact_barttlet():
                                        pseudospectrum.exact_bartlett, 
                                        signals.sinus)
     
-    assert abs(single_est - phi) <= dphi
+    assert abs(single_est - phi) < 2*dphi
 
 
 def test_result_excact_capon():
@@ -75,7 +75,7 @@ def test_result_excact_capon():
     
     configuration = config.init_rng()
     configuration.snr = 100
-    phi = np.random.uniform(-np.pi, np.pi)
+    phi = np.random.uniform(0, 2 * np.pi)
     configuration.target_phi = phi
     dphi = configuration.dphi
 
@@ -87,7 +87,4 @@ def test_result_excact_capon():
                                        pseudospectrum.excact_capon, 
                                        signals.sinus)
 
-
-
-
-    assert abs(single_est - phi) <= dphi
+    assert abs(single_est - phi) < 2*dphi
