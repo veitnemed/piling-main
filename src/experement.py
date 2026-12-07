@@ -30,7 +30,6 @@ def single_est(config_params: SimpleNamespace,
     est = estimate_athimut(config_params.source_vector, Energy_values)
     return est
 
-
 def single_error(est, target_phi):
     """Расчёт ошибки оценки по одной реализации шума."""
     return (est - target_phi + np.pi) % (2 * np.pi) - np.pi
