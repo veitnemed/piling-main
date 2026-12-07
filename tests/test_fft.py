@@ -9,25 +9,25 @@ def test_lorenth_freq_rms():
     с аналитическим значением для бесконечного интервала времени.
     """
 
-    config_params = config.init_rng()
-    config_params.duration_pulse = 0.01
-    lorentz_pulse = signals.lorenth(config_params)
+    configuration = config.init_rng()
+    configuration.duration_pulse = 0.01
+    lorentz_pulse = signals.lorenth(configuration)
     freq_lorentz_pulse = spectrum.fft(lorentz_pulse)
-    freq_rms = spectrum.f_rms(freq_lorentz_pulse, config_params)
+    freq_rms = spectrum.f_rms(freq_lorentz_pulse, configuration)
 
-    analytical_rms = 1 / (2 * np.sqrt(2) * np.pi * config_params.duration_pulse)
+    analytical_rms = 1 / (2 * np.sqrt(2) * np.pi * configuration.duration_pulse)
     assert np.abs(freq_rms - analytical_rms) < 1e-1
 
 
 def test_sinus_freq_high_rms():
     """Сравнение среднеквадратической и центральной частот синусоиды."""
 
-    config_params1 = config.init_rng()
-    config_params1.f0 = 1000
-    sin_signal = signals.sinus(config_params1)
+    configuration1 = config.init_rng()
+    configuration1.f0 = 1000
+    sin_signal = signals.sinus(configuration1)
     freq_sin_pulse = spectrum.fft(sin_signal)
-    freq_rms = spectrum.f_rms(freq_sin_pulse, config_params1)
-    target = config_params1.f0 / freq_rms
+    freq_rms = spectrum.f_rms(freq_sin_pulse, configuration1)
+    target = configuration1.f0 / freq_rms
 
     assert 0.99 < target and target < 1.01
 

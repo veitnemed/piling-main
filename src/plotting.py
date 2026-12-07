@@ -57,7 +57,7 @@ TYPE_SIGNALS = ["garmonic", "pulse"]
 
 def mean_vs_param(
     dict_values: dict,
-    config_params: dict,
+    configuration: dict,
     parametr_name: str,
     parametr_values: np.ndarray | list,
     delta_time: float = 0,
@@ -66,8 +66,7 @@ def mean_vs_param(
     y_label: str = r"$\mathbb{E}[\varepsilon]$",
     y_size: str = ", deg",
     type_signal: str | None = None,
-    save: bool = False,
-):
+    save: bool = False):
     """График среднего значения ошибки оценки для нескольких методов."""
 
     fig, ax = plt.subplots(1, 1, figsize=(14, 11))
@@ -123,21 +122,21 @@ def mean_vs_param(
         info += f"Signal type: {type_signal.replace('garmonic', 'harmonic')}\n"
 
     if type_signal == "garmonic":
-        info += f"Signal frequency: {config_params['f0']} Hz\n"
+        info += f"Signal frequency: {configuration['f0']} Hz\n"
 
     if parametr_name != "R":
-        info += f"Array radius: {config_params['R']:.2f} m\n"
+        info += f"Array radius: {configuration['R']:.2f} m\n"
     if parametr_name != "M":
-        info += f"Sensor count: {config_params['M']}\n"
+        info += f"Sensor count: {configuration['M']}\n"
     if parametr_name != "snr":
-        info += f"SNR: {config_params['snr']} (linear)\n"
+        info += f"SNR: {configuration['snr']} (linear)\n"
     info += (
         f"{NAMING_DICT[parametr_name]}: {parametr_values[0]:.2f} "
         f"to {parametr_values[-1]:.2f} ({len(parametr_values)} points)\n"
     )
-    info += f"Search angles: {len(config_params['source_vector'])}\n"
-    info += f"Noise realizations: {config_params['realisation_count']}\n"
-    info += f"Seed: {config_params['main_seed']}\n"
+    info += f"Search angles: {len(configuration['source_vector'])}\n"
+    info += f"Noise realizations: {configuration['realisation_count']}\n"
+    info += f"Seed: {configuration['main_seed']}\n"
     info += f"Computation time: {delta_time:.2f} s"
 
     ax.text(
@@ -174,7 +173,7 @@ def mean_vs_param(
     )
     if save is True:
         plt.savefig(
-            fname=f"attachment/images/report/mean_{parametr_name}_{config_params['realisation_count']}",
+            fname=f"attachment/images/report/mean_{parametr_name}_{configuration['realisation_count']}",
             bbox_inches="tight",
             dpi=300,
         )
@@ -183,7 +182,7 @@ def mean_vs_param(
 
 def variance_vs_param(
     dict_values: dict,
-    config_params: dict,
+    configuration: dict,
     parametr_name: str,
     parametr_values: np.ndarray | list,
     delta_time: float = 0,
@@ -247,27 +246,27 @@ def variance_vs_param(
     ax.legend(fontsize=15)
     # Параметры под графиком.
     methods = ", ".join(dict_values)
-    config_params = dict(vars(config_params))
+    configuration = dict(vars(configuration))
     info = ""
     if type_signal is not None:
         info += f"Signal type: {type_signal.replace('garmonic', 'harmonic')}\n"
 
     if type_signal == "garmonic":
-        info += f"Signal frequency: {config_params['f0']} Hz\n"
+        info += f"Signal frequency: {configuration['f0']} Hz\n"
 
     if parametr_name != "R":
-        info += f"Array radius: {config_params['R']:.2f} m\n"
+        info += f"Array radius: {configuration['R']:.2f} m\n"
     if parametr_name != "M":
-        info += f"Sensor count: {config_params['M']}\n"
+        info += f"Sensor count: {configuration['M']}\n"
     if parametr_name != "snr":
-        info += f"SNR: {config_params['snr']} (linear)\n"
+        info += f"SNR: {configuration['snr']} (linear)\n"
     info += (
         f"{NAMING_DICT[parametr_name]}: {parametr_values[0]:.2f} "
         f"to {parametr_values[-1]:.2f} ({len(parametr_values)} points)\n"
     )
-    info += f"Search angles: {len(config_params['source_vector'])}\n"
-    info += f"Noise realizations: {config_params['realisation_count']}\n"
-    info += f"Seed: {config_params['main_seed']}\n"
+    info += f"Search angles: {len(configuration['source_vector'])}\n"
+    info += f"Noise realizations: {configuration['realisation_count']}\n"
+    info += f"Seed: {configuration['main_seed']}\n"
     info += f"Computation time: {delta_time:.2f} s"
 
     ax.text(
@@ -304,7 +303,7 @@ def variance_vs_param(
     )
     if save is True:
         plt.savefig(
-            fname=f"attachment/images/report/var_{parametr_name}_{config_params['realisation_count']}",
+            fname=f"attachment/images/report/var_{parametr_name}_{configuration['realisation_count']}",
             bbox_inches="tight",
             dpi=300,
         )
@@ -342,12 +341,12 @@ def create_and_save_table(rows: list, columns: list, filename: str, save: bool =
 
 
 def config_table(
-    config_params: np.ndarray,
+    configuration: np.ndarray,
     range_table: tuple  = (None, None)):
     """Таблица значений параметров графика"""
     from datetime import datetime
 
-    config_params = dict(vars(config_params))
+    configuration = dict(vars(configuration))
     def round_n(number, k):
         """Округление числа до n значящих цифр"""
         return round(number, int(np.log10(1 / number)) + k)
@@ -357,7 +356,7 @@ def config_table(
 
     rows = [
         [key, round_n(value, 2)]
-        for key, value in sorted(config_params.items())[r1:r2] 
+        for key, value in sorted(configuration.items())[r1:r2] 
         if isinstance(value, (int, float, np.integer, np.floating))
         and not isinstance(value, (bool, np.bool_))
     ]

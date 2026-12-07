@@ -72,7 +72,7 @@ def comon_values():
 # ================================
 
 def dirived_values(comons: dict):
-    SNR_VALUES = np.linspace(0.5, 10, 10),
+    SNR_VALUES = np.linspace(0.5, 10, 10)
     return dict(time_vector = np.arange(comons["N"]) * comons["dt"],
         freq_vector = np.fft.fftshift(np.fft.fftfreq(comons["N"], d=1 / comons["fs"])),
         source_vector = np.linspace(0, 2 * np.pi, comons["amount_phi"], endpoint=False),

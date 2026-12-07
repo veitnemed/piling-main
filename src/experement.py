@@ -13,21 +13,21 @@ def estimate_athimut(source_vector: np.ndarray, pseudospectrum: np.ndarray) -> f
     return source_vector[np.argmax(pseudospectrum)]
 
 
-def single_est(config_params: SimpleNamespace,
+def single_est(configuration: SimpleNamespace,
                 steering_matrix: np.ndarray,
                 pseudospectrum_func: Callable,
                 signal_func: Callable) -> float:
     
     """Расчёт оценки по одной реализации шума."""
 
-    taus = model.tau_array(config_params)
+    taus = model.tau_array(configuration)
     channel_matrix = model.channel_matrix(
-        configuration=config_params, tau_array=taus, signal_func=signal_func
+        configuration=configuration, tau_array=taus, signal_func=signal_func
     )
 
-    W = model.covariation_matrix(channel_matrix, config_params.N)
+    W = model.covariation_matrix(channel_matrix, configuration.N)
     Energy_values = pseudospectrum_func(W, steering_matrix)
-    est = estimate_athimut(config_params.source_vector, Energy_values)
+    est = estimate_athimut(configuration.source_vector, Energy_values)
     return est
 
 def single_error(est, target_phi):

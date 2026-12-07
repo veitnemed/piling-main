@@ -36,11 +36,11 @@ def approx_steering_vector(phi: float, M: int) -> np.ndarray:
     return np.array([1, np.cos(phi), np.sin(phi)] * M).T
 
 
-def approx_steering_matrix(config_params: SimpleNamespace):
+def approx_steering_matrix(configuration: SimpleNamespace):
     """Рассчёт матрицы направляющих векторов"""
     return np.array(
         [
-            approx_steering_vector(phi, config_params.M)
-            for phi in config_params.source_vector
+            approx_steering_vector(phi, configuration.M)
+            for phi in configuration.source_vector
         ]
     )
