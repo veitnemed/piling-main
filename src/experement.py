@@ -8,17 +8,16 @@ import src.config as config
 import src.model as model
 
 
-def estimate_athimut(source_vector: np.ndarray, pseudospectrum: np.ndarray) -> f0loat:
+def estimate_athimut(source_vector: np.ndarray, pseudospectrum: np.ndarray) -> float:
     """Определяем угол по максимум аргумента бартлета"""
     return source_vector[np.argmax(pseudospectrum)]
 
 
-def single_est(
-    config_params: SimpleNamespace,
-    steering_matrix: np.ndarray,
-    pseudospectrum_func: Callable,
-    signal_func: Callable,
-) -> float:
+def single_est(config_params: SimpleNamespace,
+                steering_matrix: np.ndarray,
+                pseudospectrum_func: Callable,
+                signal_func: Callable) -> float:
+    
     """Расчёт оценки по одной реализации шума."""
 
     taus = model.tau_array(config_params)
