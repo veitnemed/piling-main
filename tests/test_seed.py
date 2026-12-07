@@ -36,7 +36,7 @@ def test_full_experiment():
     configs1.realisation_count = 3
     configs2.realisation_count = 3
     var_bartlett_vs_snr1 = experement.stat_vs_params(
-        config_params=configs1,
+        configuration=configs1,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
         parametr_name="snr",
@@ -45,7 +45,7 @@ def test_full_experiment():
     )
 
     var_bartlett_vs_snr2 = experement.stat_vs_params(
-        config_params=configs2,
+        configuration=configs2,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
         parametr_name="snr",
@@ -65,7 +65,7 @@ def test_random_start_for_full_experement():
         configs1.realisation_count = 3
         configs2.realisation_count = 3
         var_bartlett_vs_snr1 = experement.stat_vs_params(
-        config_params=configs1,
+        configuration=configs1,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
         parametr_name="snr",
@@ -75,7 +75,7 @@ def test_random_start_for_full_experement():
     )
 
     var_bartlett_vs_snr2 = experement.stat_vs_params(
-        config_params=configs2,
+        configuration=configs2,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
         parametr_name="snr",

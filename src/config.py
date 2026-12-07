@@ -67,43 +67,37 @@ def comon_values():
 # ALPHA = 10
 # RMS_ALPHA = 10
 
+
 # ========== КОНФИГУРАЦИЯ =======
 # ================================
 
+def dirived_values(comons: dict):
+    SNR_VALUES = np.linspace(0.5, 10, 10),
+    return dict(time_vector = np.arange(comons["N"]) * comons["dt"],
+        freq_vector = np.fft.fftshift(np.fft.fftfreq(comons["N"], d=1 / comons["fs"])),
+        source_vector = np.linspace(0, 2 * np.pi, comons["amount_phi"], endpoint=False),
+        # ДИАПАЗОНЫ
+                
+        sensor_values = [1, 5, 7, 10, 12, 15, 17, 20],
+        resolution_values = list(np.arange(10, 100, 20, dtype="int64")),
+        snr_values = SNR_VALUES,
+        noise_level_values = comons["A"] / np.sqrt(SNR_VALUES),
+        radius_values = np.linspace(0.1, 1, 10),
+        sdn_values = comons["A"] / np.sqrt(np.array(SNR_VALUES)),
+        athimuths_values = np.linspace(0, 2 * np.pi, 9, endpoint=True),
+        freq_values = np.linspace(1, 100, 25),
+        duration_values = list(np.linspace(0.0001, 0.001, 40))[::-1],
+        main_rng=np.random.default_rng(comons["main_seed"]))
 
-def create_parameters_config() -> SimpleNamespace:
+def create_parameters_config(update_dict = None) -> SimpleNamespace:
     """Создание конфигурации"""
     comons = comon_values()
 
-    # ВЕКТОРЫ
-    TIME_VECTOR = np.arange(comons["N"]) * comons["dt"]
-    FREQ_VECTOR = np.fft.fftshift(np.fft.fftfreq(comons["N"], d=1 / comons["fs"]))
-    SOURCE_VECTOR = np.linspace(0, 2 * np.pi, comons["amount_phi"], endpoint=False)
-    # ДИАПАЗОНЫ
-    
-    SENSOR_VALUES = [1, 5, 7, 10, 12, 15, 17, 20]
-    SNR_VALUES = np.linspace(0.5, 10, 10)
-    NOISE_LEVEL_VALUES = comons["A"] / np.sqrt(SNR_VALUES)
-    RADIUS_VALUES = np.linspace(0.1, 1, 10)
-    SDN_VALUES = comons["A"] / np.sqrt(np.array(SNR_VALUES))
-    ATHIMUTHS_VALUES = np.linspace(0, 2 * np.pi, 9, endpoint=True)
-    FREQ_VALUES = np.linspace(1, 100, 25)
-    DURATION_VALUES = list(np.linspace(0.0001, 0.001, 40))[::-1]
+    div_values = dirived_values(comons)
 
     return SimpleNamespace(
-        time_vector=TIME_VECTOR,
-        freq_vector=FREQ_VECTOR,
-        source_vector=SOURCE_VECTOR,
-        sensor_values=SENSOR_VALUES,
-        snr_values=SNR_VALUES,
-        noise_level_values=NOISE_LEVEL_VALUES,
-        duration_values=DURATION_VALUES,
-        radius_values=RADIUS_VALUES,
-        sdn_values=SDN_VALUES,
-        athimuths_values=ATHIMUTHS_VALUES,
-        freq_values=FREQ_VALUES,
-        main_rng=np.random.default_rng(comons["main_seed"]),
-        **comons,
+        **div_values,        
+        **comons
     )
 
 

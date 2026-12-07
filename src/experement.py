@@ -22,7 +22,7 @@ def single_est(config_params: SimpleNamespace,
 
     taus = model.tau_array(config_params)
     channel_matrix = model.channel_matrix(
-        config_params=config_params, tau_array=taus, signal_func=signal_func
+        configuration=config_params, tau_array=taus, signal_func=signal_func
     )
 
     W = model.covariation_matrix(channel_matrix, config_params.N)
@@ -36,26 +36,26 @@ def single_error(est, target_phi):
 
 
 def list_errors(
-    config_params: SimpleNamespace,
+    configuration: SimpleNamespace,
     pseudospectrum_func: Callable,
     signal_func: Callable,
     steering_func: Callable,
 ) -> list:
     """Формирование списка ошибок для каждой реализации шума."""
 
-    dir_matrix = steering_func(config_params)
+    dir_matrix = steering_func(configuration)
 
     return [
         single_error(
             single_est(
-                config_params,
+                configuration,
                 dir_matrix,
                 pseudospectrum_func,
                 signal_func,
             ),
-            config_params.target_phi,
+            configuration.target_phi,
         )
-        for _ in range(config_params.realisation_count)
+        for _ in range(configuration.realisation_count)
     ]
 
 
@@ -65,7 +65,7 @@ def calculate_variance(list_errors: list) -> float:
 
 
 def stat_vs_params(
-    config_params: SimpleNamespace,  # Вссе необходимые переменные
+    configuration: SimpleNamespace,  # Вссе необходимые переменные
     pseudospectrum_func: Callable,
     signal_func: Callable,
     steering_func: Callable,
@@ -77,13 +77,15 @@ def stat_vs_params(
 ):
     """Расчёт статистики ошибки для набора значений параметра моделирования."""
     from copy import deepcopy
-    if parametr_name not in ("M","snr","R","f0","target_phi", "duration_pulse"):
+    if parametr_name not in ("M", "snr", "R", "f0", "target_phi", "duration_pulse", "amount_phi"):
         raise KeyError(f"Prametr {parametr_name} is not deferent ")
     result = []
+
+    # Блок для IS RANDOM START
     new_config = (
-        config.shake_rng(config_params)
+        config.shake_rng(configuration)
         if is_random_start is True
-        else deepcopy(config_params)
+        else deepcopy(configuration)
     )
     
     for value in parametr_values:
@@ -91,10 +93,10 @@ def stat_vs_params(
         if is_CRN is True:
             new_config = config.restart_rng(new_config)
 
-        if not hasattr(new_config, parametr_name):
+        if not hasattr(new_config, parametr_name): # Проверка атрибута
             raise KeyError(f"Неизвестный параметр {parametr_name}")
 
-        setattr(new_config, parametr_name, value)
+        setattr(new_config, parametr_name, value) # Замена атрибуута
 
         lst = list_errors(
             new_config,

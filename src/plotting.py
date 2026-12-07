@@ -26,7 +26,8 @@ LABELS_DICT = {
     "R": "array radius",
     "target_phi": r"source azimuth $\varphi_0$",
     "f0": r"signal frequency $f_0$",
-    "duration_pulse": "Duration $sec$"
+    "duration_pulse": "Duration $sec$",
+    "resolution": "Resolution"
     # "alpha": r"$\alpha = \frac{\lambda}{2R} $",
 }
 XLABELS_DICT = {
@@ -35,7 +36,9 @@ XLABELS_DICT = {
     "R": "Array radius $R$, m",
     "target_phi": r"Source azimuth $\varphi_0$, deg",
     "f0": r"Signal frequency $f_0$, Hz",
-    "duration_pulse": "Duration $sec$"
+    "duration_pulse": "Duration $sec$",
+    "resolution": "Resolution"
+
     # "alpha": r"$\alpha = \frac{\lambda}{2R} $",
 }
 NAMING_DICT = {
@@ -44,7 +47,9 @@ NAMING_DICT = {
     "R": "R",
     "target_phi": r"$\varphi_0$",
     "f0": "f0",
-    "duration_pulse": "Duration $sec$"
+    "duration_pulse": "Duration $sec$",
+    "resolution": "Resolution"
+
     # "alpha": r"$\alpha$",
 }
 TYPE_SIGNALS = ["garmonic", "pulse"]

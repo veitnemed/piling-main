@@ -12,7 +12,7 @@ def test_raise_for_stat_vs_params():
     configs.realisation_count = 3
     with pytest.raises(KeyError):
         experement.stat_vs_params(
-        config_params=configs,
+        configuration=configs,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
         parametr_name="qwerty",

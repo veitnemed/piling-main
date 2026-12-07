@@ -38,22 +38,22 @@ def avp_signals(p_t: np.ndarray, configs: SimpleNamespace, energy_signal: float)
 
 
 def channel_matrix(
-    config_params: SimpleNamespace, tau_array: np.ndarray, signal_func
-) -> np.ndarray:
+    configuration: SimpleNamespace,
+    tau_array: np.ndarray,
+    signal_func) -> np.ndarray:
     """Матрица 3M x N для трёх каналов каждого датчика АВП."""
 
-    config_params_copy = copy(config_params)
+    configuration_copy = copy(configuration)
     channel_matrix = np.zeros(
-        (3 * config_params_copy.M, config_params_copy.N), dtype=complex
-    )  # Создаём нулевую матрицу размера 3M x N.
+        (3 * configuration_copy.M, configuration_copy.N), dtype=complex)  # Создаём нулевую матрицу размера 3M x N.
 
     for idx, tau in enumerate(tau_array):
         """Сдвигаем временной вектор на задержку текущего датчика."""
 
-        config_params_copy.time_vector = config_params.time_vector - tau
-        p_t = signal_func(config_params_copy)
-        energy_signal = signals.calculate_energy(p_t, config_params_copy.time_vector)
-        signals_avp = avp_signals(p_t, config_params_copy, energy_signal)
+        configuration_copy.time_vector = configuration.time_vector - tau
+        p_t = signal_func(configuration_copy)
+        energy_signal = signals.calculate_energy(p_t, configuration_copy.time_vector)
+        signals_avp = avp_signals(p_t, configuration_copy, energy_signal)
 
         sensor_matrix = np.vstack(
             (signals_avp["y0"], signals_avp["y1"], signals_avp["y2"])
