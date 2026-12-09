@@ -66,48 +66,13 @@ def comon_values():
 
 def comon_values():
 
-    # ====== ПАРАМЕТРЫ МОДЕЛИ ======
-    # =====================================
-
-
-
-    
-    DT = 1 / FS  # ШАГ ДИСКРЕТИЗАЦИИ
-    DF = FS / N  # ШАГ ПО ЧАСТОНОЙ ОСИ
-
-
-
-    DURATION_ALL = (N - 1) * DT  # ДЛИТЕЛЬНОСТЬ НА ВСЕЙ ОСИ ВРЕМЕНИ
-   
-
-
-    # ====== ПАРАМЕТРЫ КОНФИГУРАЦИИ ======
-    # =====================================
-
-
-
-
-    BETTA_PULSE = 0.05 # ДЛИТЕЛЬНОСТЬ ИМПУЛЬСНОГО СИГНАЛА
-    F_GARMONIC =40 # ЦЕНТРАЛЬНАЯ ЧАСТОТА ГАРМОНИЧЕСКОГО СИГНАЛА
-    CENTER_PULSE = DURATION_ALL / 2  # ЦЕНТР ИМПУЛЬСНОГО СИГНАЛА
-
-  
-
- 
-
-    TARGET_PHI = np.pi / 3  # АЗИМУТ ПОД КОТОРЫМ ПРИХОДИТ ИСГНАЛ (ТО ЧТО ОЦЕНИВАЕМ)
-    AMOUNT_PHI = int(2 * np.pi / DPHI)  # Количество значений угла
-    CONST_RADIAN = (np.pi / 180) ** 2
 
     return SimpleNamespace(
             
             dt = 10000,
-
-            df = ,
             dphi = 0.001  # Шаг поиска угла 0.0003, 
             snr = 2  # ОТНОШЕНИЕ СИГНАЛ/ШУМ,
             M = 5,  # КОЛИЧЕСТВО ДАТЧИКОВ
-            duration_all = ,
             N = 10000, # КОЛИЧЕСТВО ОТСЧЁТОВ,
             fs = 8800 # ЧАСТОТА ДИСКРЕТИЗАЦИИ,
             R = 0.4,  # РАДИУС РЕШЁТКИ АВП
@@ -119,8 +84,6 @@ def comon_values():
             realisation_count = 10, # КОЛИЧЕСТВО РЕАЛИЗАЦИЙ ШУМА,
             target_phi = np.pi / 3,  # АЗИМУТ ПОД КОТОРЫМ ПРИХОДИТ ИСГНАЛ (ТО ЧТО ОЦЕНИВАЕМ)
             main_seed = 1,  # НАЧАЛЬНОЕ СОСТОЯНИЕ ГЕНЕРАТОРА СЛУЧАЙНЫХ ЧИСЕЛ
-            center_pulse =,
-            amount_phi =,
             const_radian = (np.pi / 180) ** 2,
             k = 0.5,  # коэффицент для полосы решетки
             fig_size = (14, 6)
@@ -129,7 +92,15 @@ def comon_values():
 # ALPHA = 10
 # RMS_ALPHA = 10
 
+def dirived_comon(comons: SimpleNamespace):
 
+    return SimpleNamespace(
+        df = 1 / comons.dt,
+        duration_all = (comons.N - 1) * comons.dt,
+        center_pulse = (comons.N - 1) * comons.dt / 2,
+        amount_phi = int(2 * np.pi / comons.dphi)
+        
+    )
 # ========== КОНФИГУРАЦИЯ =======
 # ================================
 
