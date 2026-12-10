@@ -19,7 +19,7 @@ def comon_consts():
             p_max = 0.1,                        # параметр импульса,
             c = 343.26,                         # СКОРОСТЬ ЗВУКА,
             duration_pulse = 0.05,              # ДЛИТЕЛЬНОСТЬ ИМПУЛЬСНОГО СИГНАЛА,
-            realisation_count = 10,             # КОЛИЧЕСТВО РЕАЛИЗАЦИЙ ШУМА,
+            realisation_count = 500,             # КОЛИЧЕСТВО РЕАЛИЗАЦИЙ ШУМА,
             target_phi = np.pi / 3,             # АЗИМУТ ПОД КОТОРЫМ ПРИХОДИТ ИСГНАЛ (ТО ЧТО ОЦЕНИВАЕМ)
             const_radian = (np.pi / 180) ** 2,
             k = 0.5,                            # коэффицент для полосы решетки
@@ -48,9 +48,7 @@ def derived_vectors(comons: SimpleNamespace):
             source_vector = np.linspace(0, 2 * np.pi, int(2 * np.pi / comons.dphi), endpoint=False),
         # ДИАПАЗОНЫ
 
-            # source_matrix = [np.linspace(0, 2 * np.pi,amount_phi , endpoint=False) 
-            #                  for amount_phi in 
-            #                  (list(np.arange(10, 100, 20, dtype="int64")))],    
+            dphi_values = np.linspace(0.0001, 0.001, 20),  
             sensor_values = [1, 5, 7, 10, 12, 15, 17, 20],
             # resolution_values = list(np.arange(10, 100, 20, dtype="int64")),
             snr_values = SNR_VALUES,
@@ -74,6 +72,28 @@ def create_parameters_config() -> SimpleNamespace:
         **vars(derived),        
         **vars(vectors)
     )
+
+def update_sns(full_config: SimpleNamespace):
+    comons = comon_consts()
+    # Итерируемся по конфигу неизменяемых параметров
+    # Проаеряемый 
+    for key, value in vars(comons).items():
+
+        # Если значение неизменяемого параметра не равно актуальному значению из перданного конфига, то
+        # То в comons щаписываем новый парметр 
+        if value != getattr(full_config, key):
+            setattr(comons, key, getattr(full_config, key))
+    # Затем собираем новый полный конфиг 
+    derived = deriveds_consts(comons)
+    vectors = derived_vectors(comons)
+
+    
+    return SimpleNamespace(
+        **vars(comons),
+        **vars(derived),        
+        **vars(vectors)
+    )
+    
 
 
 # ========== ИНИЦИАЛИЗАЦИЯ =======

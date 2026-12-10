@@ -77,7 +77,7 @@ def stat_vs_params(
 ):
     """Расчёт статистики ошибки для набора значений параметра моделирования."""
     from copy import deepcopy
-    if parametr_name not in ("M", "snr", "R", "f0", "target_phi", "duration_pulse", "source_vector"):
+    if parametr_name not in ("M", "snr", "R", "f0", "target_phi", "duration_pulse", "dphi"):
         raise KeyError(f"Prametr {parametr_name} is not deferent ")
     result = []
 
@@ -97,6 +97,7 @@ def stat_vs_params(
             raise KeyError(f"Неизвестный параметр {parametr_name}")
 
         setattr(new_config, parametr_name, value) # Замена атрибуута
+        new_config = config.update_sns(new_config)
 
         lst = list_errors(
             new_config,
