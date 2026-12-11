@@ -12,9 +12,11 @@ def gamma_array(sensor_amount: int) -> np.ndarray:
 
 def tau_array(cfg: SimpleNamespace) -> np.ndarray:
     """Расчёт задержек относительно каждого датчика."""
-    return (cfg.R / cfg.c) * np.cos(
+    if cfg.M != 1:
+        return (cfg.R / cfg.c) * np.cos(
         cfg.target_phi - gamma_array(cfg.M)
     )
+    return np.array([0])
 
 
 def avp_signals(p_t: np.ndarray, configs: SimpleNamespace, energy_signal: float) -> dict:
@@ -46,7 +48,6 @@ def channel_matrix(
     configuration_copy = copy(configuration)
     channel_matrix = np.zeros(
         (3 * configuration_copy.M, configuration_copy.N), dtype=complex)  # Создаём нулевую матрицу размера 3M x N.
-
     for idx, tau in enumerate(tau_array):
         """Сдвигаем временной вектор на задержку текущего датчика."""
 

@@ -8,7 +8,7 @@ def complex_steering_vector(
     phi: float, tau_array: np.ndarray, f0: float, M: int
 ) -> np.ndarray:
     "Рассчет комплексного стиринг-вектора"
-
+    
     return np.array(
         [
             x

@@ -30,6 +30,24 @@ def single_est(configuration: SimpleNamespace,
     est = estimate_athimut(configuration.source_vector, Energy_values)
     return est
 
+def averge_est(configuration: SimpleNamespace,
+                steering_matrix: np.ndarray,
+                pseudospectrum_func: Callable,
+                signal_func: Callable,
+                ) -> float:
+    
+    """Расчёт оценки по одной реализации шума."""
+
+    for _ in range(10):
+        est = single_est(configuration: SimpleNamespace,
+                steering_matrix: np.ndarray,
+                pseudospectrum_func: Callable,
+                signal_func: Callable) -> float:
+
+    return est
+
+
+
 def single_error(est, target_phi):
     """Расчёт ошибки оценки по одной реализации шума."""
     return (est - target_phi + np.pi) % (2 * np.pi) - np.pi
