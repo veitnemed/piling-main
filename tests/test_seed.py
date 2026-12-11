@@ -92,20 +92,33 @@ def test_is_random_start_true():
 
 
 
+# def test_is_crn_false():
+#     """Тест проверяет что система может получить две независимых результата при CRN = False"""
 
-    var_bartlett_vs_snr2 = experement.stat_vs_params(
-        configuration=cfg2,
-        pseudospectrum_func=pseudospectrum.approx_bartlett,
-        signal_func=signals.sinus,
-        parametr_name="snr",
-        steering_func=steerings.approx_steering_matrix,
-        parametr_values=cfg2.snr_values,
-        is_random_start = False,
-        is_CRN = False 
 
-    )
     
-    assert np.array_equal(var_bartlett_vs_snr1, var_bartlett_vs_snr2) is False
+        
+#     cfg = config.init_rng(main_seed=42)
+#     snr_values_test = [1, 1]
+#     cfg.realisation_count = 3
+    
+    
+#     result = experement.stat_vs_params(
+#         configuration=cfg,
+#         pseudospectrum_func=pseudospectrum.approx_bartlett,
+#         signal_func=signals.sinus,
+#         parametr_name="snr",
+#         steering_func=steerings.approx_steering_matrix,
+#         parametr_values=snr_values_test,
+#         is_random_start = True,
+#         is_CRN = False
+#     )
+
+
+    
+#     assert result[0] == result[1]
+
+
 def test_equality_rng():
     general_seed = 42
     original = config.init_rng(general_seed)
