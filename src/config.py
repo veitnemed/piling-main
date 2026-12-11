@@ -76,13 +76,9 @@ def create_parameters_config() -> SimpleNamespace:
     )
 
 def update_sns(full_config: SimpleNamespace):
-    import copy
+
+
     comons = comon_consts()
-
-
-    # Сохраняем состояние генератора через .bet.genrator.state
-    saved_state_rng = copy.deepcopy(full_config.main_rng.bit_generator.state)
-
     # Выделяем из общего конфига конфигурацию независмых паарметров 
     for key in vars(comons).keys():
         setattr(comons, key, getattr(full_config, key))
@@ -98,7 +94,8 @@ def update_sns(full_config: SimpleNamespace):
     )
 
     # Восстанввливаем сосстояние генератора 
-    result.main_rng.bit_generator.state = copy.deepcopy(saved_state_rng)
+    result.main_rng = full_config.main_rng
+    
     return result
     
 
