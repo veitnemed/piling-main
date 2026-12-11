@@ -39,8 +39,7 @@ def list_errors(
     configuration: SimpleNamespace,
     pseudospectrum_func: Callable,
     signal_func: Callable,
-    steering_func: Callable,
-) -> list:
+    steering_func: Callable) -> list:
     """Формирование списка ошибок для каждой реализации шума."""
 
     dir_matrix = steering_func(configuration)

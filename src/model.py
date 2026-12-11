@@ -10,10 +10,10 @@ def gamma_array(sensor_amount: int) -> np.ndarray:
     return (2 * np.pi / sensor_amount) * np.arange(sensor_amount)
 
 
-def tau_array(configs: SimpleNamespace) -> np.ndarray:
+def tau_array(cfg: SimpleNamespace) -> np.ndarray:
     """Расчёт задержек относительно каждого датчика."""
-    return (configs.R / configs.c) * np.cos(
-        configs.target_phi - gamma_array(configs.M)
+    return (cfg.R / cfg.c) * np.cos(
+        cfg.target_phi - gamma_array(cfg.M)
     )
 
 

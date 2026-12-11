@@ -119,8 +119,8 @@ def test_is_crn_false():
     assert any([result[0] != result[idx] for idx in range(1,10)])
 
 
-def test_is_crn_false():
-    """Тест проверяет что система может получить две независимых результата при CRN = False"""
+def test_is_crn_true():
+    """Тест проверяет что система может получить два одинаковых результата при CRN = False"""
 
 
  
