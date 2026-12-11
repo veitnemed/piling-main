@@ -54,39 +54,58 @@ def test_full_experiment():
     )
     assert np.array_equal(var_bartlett_vs_snr1, var_bartlett_vs_snr2) is True
 
-def test_random_start_for_full_experement():
+
+
+def test_is_random_start_true():
     """Тест проверяет что система может получить две независимых результата"""
     result = []
 
     for _ in range(5):
         
-        configs1 = config.init_rng()
-        configs2 = config.init_rng()
-        configs1.realisation_count = 3
-        configs2.realisation_count = 3
+        cfg1 = config.init_rng()
+        cfg2 = config.init_rng()
+
+        cfg1.realisation_count = 3
+        cfg2.realisation_count = 3
+
         var_bartlett_vs_snr1 = experement.stat_vs_params(
-        configuration=configs1,
+        configuration=cfg1,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
         parametr_name="snr",
         steering_func=steerings.approx_steering_matrix,
-        parametr_values=configs1.snr_values,
+        parametr_values=cfg1.snr_values,
         is_random_start = True 
     )
 
     var_bartlett_vs_snr2 = experement.stat_vs_params(
-        configuration=configs2,
+        configuration=cfg2,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
         parametr_name="snr",
         steering_func=steerings.approx_steering_matrix,
-        parametr_values=configs2.snr_values,
+        parametr_values=cfg2.snr_values,
         is_random_start = True
     )
     result.append(np.array_equal(var_bartlett_vs_snr1, var_bartlett_vs_snr2) is False)
     assert any(result)
 
 
+
+
+    var_bartlett_vs_snr2 = experement.stat_vs_params(
+        configuration=cfg2,
+        pseudospectrum_func=pseudospectrum.approx_bartlett,
+        signal_func=signals.sinus,
+        parametr_name="snr",
+        steering_func=steerings.approx_steering_matrix,
+        parametr_values=cfg2.snr_values,
+        is_random_start = False,
+        is_CRN = False 
+
+    )
+    
+    assert np.array_equal(var_bartlett_vs_snr1, var_bartlett_vs_snr2) is False
 def test_equality_rng():
     general_seed = 42
     original = config.init_rng(general_seed)

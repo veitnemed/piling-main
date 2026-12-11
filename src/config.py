@@ -23,6 +23,7 @@ def comon_consts():
             target_phi = np.pi / 3,             # АЗИМУТ ПОД КОТОРЫМ ПРИХОДИТ ИСГНАЛ (ТО ЧТО ОЦЕНИВАЕМ)
             const_radian = (np.pi / 180) ** 2,
             k = 0.5,                            # коэффицент для полосы решетки
+            is_SRN = False, 
             fig_size = (14, 6)
     
     )
@@ -60,6 +61,7 @@ def derived_vectors(comons: SimpleNamespace):
             duration_values = list(np.linspace(0.0001, 0.001, 40))[::-1],
             main_rng=np.random.default_rng(comons.main_seed))
 
+
 def create_parameters_config() -> SimpleNamespace:
     """Создание конфигурации"""
 
@@ -74,25 +76,30 @@ def create_parameters_config() -> SimpleNamespace:
     )
 
 def update_sns(full_config: SimpleNamespace):
+    import copy
     comons = comon_consts()
-    # Итерируемся по конфигу неизменяемых параметров
-    # Проаеряемый 
-    for key, value in vars(comons).items():
 
-        # Если значение неизменяемого параметра не равно актуальному значению из перданного конфига, то
-        # То в comons щаписываем новый парметр 
-        if value != getattr(full_config, key):
-            setattr(comons, key, getattr(full_config, key))
+
+    # Сохраняем состояние генератора через .bet.genrator.state
+    saved_state_rng = copy.deepcopy(full_config.main_rng.bit_generator.state)
+
+    # Выделяем из общего конфига конфигурацию независмых паарметров 
+    for key in vars(comons).keys():
+        setattr(comons, key, getattr(full_config, key))
+
     # Затем собираем новый полный конфиг 
     derived = deriveds_consts(comons)
     vectors = derived_vectors(comons)
 
-    
-    return SimpleNamespace(
+    result = SimpleNamespace(
         **vars(comons),
         **vars(derived),        
         **vars(vectors)
     )
+
+    # Восстанввливаем сосстояние генератора 
+    result.main_rng.bit_generator.state = copy.deepcopy(saved_state_rng)
+    return result
     
 
 
