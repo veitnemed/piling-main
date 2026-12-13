@@ -33,18 +33,17 @@ def single_est(configuration: SimpleNamespace,
 def averge_est(configuration: SimpleNamespace,
                 steering_matrix: np.ndarray,
                 pseudospectrum_func: Callable,
-                signal_func: Callable,
-                ) -> float:
-    
-    """Расчёт оценки по одной реализации шума."""
-
-    for _ in range(10):
-        est = single_est(configuration: SimpleNamespace,
-                steering_matrix: np.ndarray,
-                pseudospectrum_func: Callable,
                 signal_func: Callable) -> float:
+    
+    """Рассчёт оценки для одного АВП для 10 реализации"""
 
-    return est
+    mean_est = np.mean([single_est(configuration,
+                        steering_matrix,
+                        pseudospectrum_func,
+                        signal_func)
+        for _ in range(10)])
+    
+    return mean_est
 
 
 
@@ -94,7 +93,7 @@ def stat_vs_params(
 ):
     """Расчёт статистики ошибки для набора значений параметра моделирования."""
     from copy import deepcopy
-    if parametr_name not in ("M", "snr", "R", "f0", "target_phi", "duration_pulse", "dphi"):
+    if parametr_name not in ("M", "snr", "R", "f0", "target_phi", "duration_pulse", "dphi", "N"):
         raise KeyError(f"Prametr {parametr_name} is not deferent ")
     result = []
 

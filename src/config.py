@@ -51,8 +51,9 @@ def derived_vectors(comons: SimpleNamespace):
 
             dphi_values = np.linspace(0.0001, 0.001, 20),  
             sensor_values = [1, 5, 7, 10, 12, 15, 17, 20],
-            # resolution_values = list(np.arange(10, 100, 20, dtype="int64")),
             snr_values = SNR_VALUES,
+
+            n_values = np.linspace(500,20000,40,dtype="int64"),
             noise_level_values = comons.A / np.sqrt(SNR_VALUES),
             radius_values = np.linspace(0.1, 1, 10),
             sdn_values = comons.A / np.sqrt(np.array(SNR_VALUES)),

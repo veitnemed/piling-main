@@ -27,7 +27,8 @@ LABELS_DICT = {
     "target_phi": r"source azimuth $\varphi_0$",
     "f0": r"signal frequency $f_0$",
     "duration_pulse": "Duration $sec$",
-    "dphi": "dphi"
+    "dphi": "dphi",
+    "N": "N"
     # "alpha": r"$\alpha = \frac{\lambda}{2R} $",
 }
 XLABELS_DICT = {
@@ -37,7 +38,8 @@ XLABELS_DICT = {
     "target_phi": r"Source azimuth $\varphi_0$, deg",
     "f0": r"Signal frequency $f_0$, Hz",
     "duration_pulse": "Duration $sec$",
-    "dphi": "dphi"
+    "dphi": "dphi",
+    "N": "N"
 
     # "alpha": r"$\alpha = \frac{\lambda}{2R} $",
 }
@@ -48,7 +50,8 @@ NAMING_DICT = {
     "target_phi": r"$\varphi_0$",
     "f0": "f0",
     "duration_pulse": "Duration $sec$",
-    "dphi": "dphi"
+    "dphi": "dphi",
+    "N": "N"
 
     # "alpha": r"$\alpha$",
 }
