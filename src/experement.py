@@ -35,13 +35,13 @@ def averge_est(configuration: SimpleNamespace,
                 pseudospectrum_func: Callable,
                 signal_func: Callable) -> float:
     
-    """Рассчёт оценки для одного АВП для 10 реализации"""
-
+    """Рассчёт оценки азимута прихода для одного АВП (M = 1) по усреднению независимых наблюдений """
+    
     mean_est = np.mean([single_est(configuration,
-                        steering_matrix,
-                        pseudospectrum_func,
-                        signal_func)
-        for _ in range(10)])
+                                   steering_matrix,
+                                   pseudospectrum_func,
+                                   signal_func)
+                                    for _ in range(configuration.single_sensor_count)])
     
     return mean_est
 
@@ -57,15 +57,18 @@ def list_errors(
     pseudospectrum_func: Callable,
     signal_func: Callable,
     steering_func: Callable) -> list:
-    """Формирование списка ошибок для каждой реализации шума."""
+    """Формирование списка ошибок для каждой реализации шума.
+    Предусмотрена работа для М = 1 датчиков"""
 
-    dir_matrix = steering_func(configuration)
+    steering_matrix = steering_func(configuration)
+    # Если M = 1, то используем отдельную функцию для случая М = 1
+    est_func = single_est if configuration.M > 1 else averge_est
 
     return [
         single_error(
-            single_est(
+            est_func(
                 configuration,
-                dir_matrix,
+                steering_matrix,
                 pseudospectrum_func,
                 signal_func,
             ),

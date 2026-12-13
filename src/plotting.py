@@ -390,18 +390,23 @@ def config_table(
     plt.show()
 
 
-def show_geometry_avp(configs: dict):
+def show_geometry_avp(cfg: dict):
     """Построение геометрии акустической векторной решётки."""
 
 
-    r = configs.R
+    r = cfg.R
 
-    x = r * np.sin(2 * np.pi * configs.time_vector)
-    y = r * np.cos(2 * np.pi * configs.time_vector)
+    x = r * np.sin(2 * np.pi * cfg.time_vector)
+    y = r * np.cos(2 * np.pi * cfg.time_vector)
 
-    gamma_arr = model.gamma_array(configs.M)
-    tau_arr = list(model.tau_array(configs) * 1e3)  # Миллисекунды.
-    tau_mks = [round(float(tau), 1) for tau in tau_arr]
+    if cfg.M == 1:
+        gamma_arr = np.array([0])
+        tau_arr = np.array([0])
+        tau_mks = np.array([0])
+    else:
+        gamma_arr = model.gamma_array(cfg.M)
+        tau_arr = list(model.tau_array(cfg) * 1e3)  # Миллисекунды.
+        tau_mks = [round(float(tau), 1) for tau in tau_arr]
 
     fig, ax = plt.subplots(1, 1, figsize=(12, 12))
 
@@ -415,9 +420,11 @@ def show_geometry_avp(configs: dict):
 
     d = r / 12
     for idx, value in enumerate(gamma_arr):
-
+            
         x1 = r * np.cos(value)
         y1 = r * np.sin(value)
+        if cfg.M == 1:
+            x1 = 0
         ax.plot(x1, y1, marker="o", markersize=10, color="blue")
         ax.set_title("AVS array geometry", fontsize=15)
         plt.text(
@@ -440,8 +447,8 @@ def show_geometry_avp(configs: dict):
             },
         )
 
-    x2 = r * np.cos(configs.target_phi)
-    y2 = r * np.sin(configs.target_phi)
+    x2 = r * np.cos(cfg.target_phi)
+    y2 = r * np.sin(cfg.target_phi)
     x3 = r * np.cos(3.3)
     y3 = r * np.sin(3.3)
     x4 = 0.5 * r * np.cos(3.3)
@@ -457,7 +464,7 @@ def show_geometry_avp(configs: dict):
     ax.text(
         x2 * 1.6,
         y2 * 1.52 + 2 * d,
-        rf"Source (${(configs.target_phi*180/np.pi):.0f}^\circ$)",
+        rf"Source (${(cfg.target_phi*180/np.pi):.0f}^\circ$)",
         fontsize=14,
         color="black",
     )
