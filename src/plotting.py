@@ -28,7 +28,8 @@ LABELS_DICT = {
     "f0": r"signal frequency $f_0$",
     "duration_pulse": "Duration $sec$",
     "dphi": "dphi",
-    "N": "N"
+    "N": "N",
+
     # "alpha": r"$\alpha = \frac{\lambda}{2R} $",
 }
 XLABELS_DICT = {
