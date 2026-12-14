@@ -36,14 +36,21 @@ def averge_est(configuration: SimpleNamespace,
                 signal_func: Callable) -> float:
     
     """Рассчёт оценки азимута прихода для одного АВП (M = 1) по усреднению независимых наблюдений """
-    
-    mean_est = np.mean([single_est(configuration,
+    from collections import defaultdict
+    coordinates = defaultdict(float)
+
+    for _ in range(configuration.single_sensor_count):
+
+        est = single_est(configuration,
                                    steering_matrix,
                                    pseudospectrum_func,
                                    signal_func)
-                                    for _ in range(configuration.single_sensor_count)])
-    
-    return mean_est
+        coordinates["x"] += np.cos(est)
+        coordinates["y"] += np.sin(est)
+        
+    result = np.atan2(coordinates["y"], coordinates["x"])
+        
+    return result
 
 
 
