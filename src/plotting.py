@@ -1,5 +1,6 @@
 import numpy as np
 from matplotlib import pyplot as plt
+import matplotlib.colors as mcolors
 import src.model as model
 
 PI_AXIS = {
@@ -16,7 +17,7 @@ PI_AXIS = {
         r"$2\pi$",
     ],
 }
-COLORS = ("red", "green", "blue")
+COLORS = tuple(mcolors.TABLEAU_COLORS.keys())
 LINES = ("-", "--", "-.", ":")
 MARKERS = ["o", "s", "D", "x"]
 
@@ -184,7 +185,7 @@ def mean_vs_param(
     return fig, ax
 
 
-def variance_vs_param(
+def plotiting_vs(
     dict_values: dict,
     configuration: dict,
     parametr_name: str,
@@ -192,11 +193,28 @@ def variance_vs_param(
     delta_time: float = 0,
     xlim: tuple = None,
     ylim: tuple = None,
+    title: str = "Bearing error",
     y_label: str = r"$s_{\varepsilon}^{2}$",
     y_size: str = r", deg$^2$",
     type_signal: str = None,
     save: bool = False,
-):
+    type_statistic: str = "variance"
+):  
+    scale = (180 / np.pi)
+    if type_statistic == "variance":
+        y_label = r"$s_{\varepsilon}^{2}$"
+        y_size = "deg$^2$"
+        scale = (180 / np.pi) ** 2
+
+    elif type_statistic == "standart diviation":
+        y_label = r"$\sigma_{\varepsilon}$"
+        y_size = "deg"
+    elif type_statistic == "mean":
+        y_label = r"$\mathbb{E}[\varepsilon]$"
+        y_size = "deg"
+    else: 
+        raise KeyError(f"Такой статистики нет")
+
     """График дисперсии ошибки оценки для нескольких методов."""
 
     fig, ax = plt.subplots(1, 1, figsize=(14, 11))
@@ -228,10 +246,10 @@ def variance_vs_param(
         )
 
     ax.set_xlabel(XLABELS_DICT[parametr_name], fontsize=18)
-    ax.set_ylabel(y_label + y_size, fontsize=18)
+    ax.set_ylabel(y_label + " " + y_size, fontsize=18)
 
     fig.suptitle(
-        "Bearing error variance " + y_label + f" vs. {LABELS_DICT[parametr_name]}",
+        title + " " + type_statistic + " " + y_label + f" vs. {LABELS_DICT[parametr_name]}",
         y=0.94,
         va="center",
         fontfamily="Times New Roman",
@@ -241,7 +259,7 @@ def variance_vs_param(
     if ylim is not None:
         ax.set_ylim(
             [
-                value * (180 / np.pi) ** 2 if value is not None else None
+                value * scale if value is not None else None
                 for value in ylim
             ]
         )
@@ -475,3 +493,38 @@ def show_geometry_avp(cfg: dict):
     ax.text(x4, y4, f"R = {r:.1f}", fontsize=12, color="black")
     ax.set_ylim(-1.7 * r, 1.7 * r)
     plt.gca().set_aspect("equal", adjustable="box")
+
+
+def show_pulses_single_plot(cfgs : list,
+                            signal_func,
+                            is_conistently: bool = False ):
+    
+    title_main = "Lorenth pulses"
+    fig, ax = plt.subplots(1, 1, figsize = cfgs[0].fig_size)
+    fig.subplots_adjust(top=0.85, bottom=0.25)
+    tottal_d = 0.01 # Счётчик для центра импулсов
+    
+    for idx, cfg in enumerate(cfgs):
+        d = cfg.duration_pulse
+        if is_conistently is True:
+            cfg.center_pulse = tottal_d + 2*d
+            tottal_d += 2*d 
+        pulse = signal_func(cfg)
+        # Построение графика
+    
+        ax.plot(
+            cfg.time_vector, pulse,
+            color=COLORS[idx % len(COLORS)], linewidth=3, label=f"Lorenz pulses ( {d} sec)")
+
+
+
+    # Названия осей и заголовок
+    ax.set_xlabel("Time, s", labelpad=20, fontsize=20)
+    ax.set_ylabel("Acoustic pressure, Pa", fontsize=18, fontfamily="Times New Roman")
+    ax.grid(True)
+    ax.legend(loc="upper right", fontsize=14)
+    ax.set_xlim(0,tottal_d)
+# Параметры под графиком.
+    plt.savefig(fname = f"attachment/images/notebook/{title_main}", bbox_inches = 'tight', dpi = 300)
+    plt.show()
+

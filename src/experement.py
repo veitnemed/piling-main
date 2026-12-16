@@ -89,6 +89,10 @@ def calculate_variance(list_errors: list) -> float:
     """Считаем дисперсию по списку ошибок"""
     return np.var(list_errors, ddof=1)
 
+def calculate_sd(list_errors: list) -> float:
+
+    return np.sqrt(calculate_variance(list_errors))
+
 
 def stat_vs_params(
     configuration: SimpleNamespace,  # Вссе необходимые переменные

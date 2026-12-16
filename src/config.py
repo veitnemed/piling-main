@@ -19,11 +19,10 @@ def comon_consts():
             p_max = 0.1,                        # параметр импульса,
             c = 343.26,                         # СКОРОСТЬ ЗВУКА,
             duration_pulse = 0.05,              # ДЛИТЕЛЬНОСТЬ ИМПУЛЬСНОГО СИГНАЛА,
-            realisation_count = 500,             # КОЛИЧЕСТВО РЕАЛИЗАЦИЙ ШУМА,
+            realisation_count = 10,             # КОЛИЧЕСТВО РЕАЛИЗАЦИЙ ШУМА, ЕСЛИ УСТАНОВЛЕНО 10 ЭТО ДЛЯ ОТЛАДКИ
             target_phi = np.pi / 3,             # АЗИМУТ ПОД КОТОРЫМ ПРИХОДИТ ИСГНАЛ (ТО ЧТО ОЦЕНИВАЕМ)
             const_radian = (np.pi / 180) ** 2,
             k = 0.5,                            # коэффицент для полосы решетки
-            single_sensor_count = 1,            # КОЛИЧЕСТВО ОДИНОЧНЫХ АВП (МЕТОД УСРЕДНЕНИЯ НЕЗАВИСИМЫХ РЕАЛИЗАЦИЙ)
             fig_size = (14, 6)
     
     )
@@ -36,8 +35,9 @@ def deriveds_consts(comons: SimpleNamespace):
         dt = 1 / comons.fs,
         duration_all = (comons.N - 1) * (1 / comons.fs),
         center_pulse = (comons.N - 1) * (1 / comons.fs) / 2,
-        amount_phi = int(2 * np.pi / comons.dphi)
-        
+        amount_phi = int(2 * np.pi / comons.dphi),
+        single_sensor_count = comons.M,            # КОЛИЧЕСТВО ОДИНОЧНЫХ АВП (МЕТОД УСРЕДНЕНИЯ НЕЗАВИСИМЫХ РЕАЛИЗАЦИЙ)
+
     )
 
 def derived_vectors(comons: SimpleNamespace):
