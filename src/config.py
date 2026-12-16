@@ -23,8 +23,8 @@ def comon_consts():
             target_phi = np.pi / 3,             # АЗИМУТ ПОД КОТОРЫМ ПРИХОДИТ ИСГНАЛ (ТО ЧТО ОЦЕНИВАЕМ)
             const_radian = (np.pi / 180) ** 2,
             k = 0.5,                            # коэффицент для полосы решетки
-            fig_size = (14, 6)
-    
+            fig_size = (14, 6),
+            single_sensor_count = 1            # КОЛИЧЕСТВО ОДИНОЧНЫХ АВП (МЕТОД УСРЕДНЕНИЯ НЕЗАВИСИМЫХ РЕАЛИЗАЦИЙ)
     )
 # ALPHA = 10
 # RMS_ALPHA = 10
@@ -35,8 +35,7 @@ def deriveds_consts(comons: SimpleNamespace):
         dt = 1 / comons.fs,
         duration_all = (comons.N - 1) * (1 / comons.fs),
         center_pulse = (comons.N - 1) * (1 / comons.fs) / 2,
-        amount_phi = int(2 * np.pi / comons.dphi),
-        single_sensor_count = comons.M,            # КОЛИЧЕСТВО ОДИНОЧНЫХ АВП (МЕТОД УСРЕДНЕНИЯ НЕЗАВИСИМЫХ РЕАЛИЗАЦИЙ)
+        amount_phi = int(2 * np.pi / comons.dphi)
     )
 
 def derived_vectors(comons: SimpleNamespace):
