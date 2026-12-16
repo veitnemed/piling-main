@@ -212,6 +212,10 @@ def plotiting_vs(
     elif type_statistic == "mean":
         y_label = r"$\mathbb{E}[\varepsilon]$"
         y_size = "deg"
+    elif type_statistic == "precent":
+        y_label = r"$G$"
+        y_size = "%"
+        scale = 1
     else: 
         raise KeyError(f"Такой статистики нет")
 
@@ -224,7 +228,7 @@ def plotiting_vs(
 
     info_for_plots = []
     for idx, (method, values) in enumerate(dict_values.items()):
-        values = np.asarray(values) * (180 / np.pi) ** 2
+        values = np.asarray(values) * scale
         info_for_plots.append(
             {
                 "method": method,
@@ -311,18 +315,18 @@ def plotiting_vs(
             + f"Max: {info_obj["stats"]["Max"]:.3f} deg²\nMin: {info_obj["stats"]["Min"]:.3f} deg²\nMean: {info_obj["stats"]["Mean"]:.3f} deg²\n"
         )
 
-    ax.text(
-        0.5,
-        -0.20,
-        info2,
-        transform=ax.transAxes,
-        fontsize=14,
-        linespacing=1.5,
-        ha="left",
-        va="top",
-        bbox=dict(boxstyle="round", facecolor="none", alpha=1),
-        clip_on=False,
-    )
+    # ax.text(
+    #     0.5,
+    #     -0.20,
+    #     info2,
+    #     transform=ax.transAxes,
+    #     fontsize=14,
+    #     linespacing=1.5,
+    #     ha="left",
+    #     va="top",
+    #     bbox=dict(boxstyle="round", facecolor="none", alpha=1),
+    #     clip_on=False,
+    # )
     if save is True:
         plt.savefig(
             fname=f"attachment/images/report/var_{parametr_name}_{configuration['realisation_count']}",
