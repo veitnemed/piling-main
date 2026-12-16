@@ -37,7 +37,6 @@ def deriveds_consts(comons: SimpleNamespace):
         center_pulse = (comons.N - 1) * (1 / comons.fs) / 2,
         amount_phi = int(2 * np.pi / comons.dphi),
         single_sensor_count = comons.M,            # КОЛИЧЕСТВО ОДИНОЧНЫХ АВП (МЕТОД УСРЕДНЕНИЯ НЕЗАВИСИМЫХ РЕАЛИЗАЦИЙ)
-
     )
 
 def derived_vectors(comons: SimpleNamespace):

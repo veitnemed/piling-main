@@ -523,7 +523,7 @@ def show_pulses_single_plot(cfgs : list,
     ax.set_ylabel("Acoustic pressure, Pa", fontsize=18, fontfamily="Times New Roman")
     ax.grid(True)
     ax.legend(loc="upper right", fontsize=14)
-    ax.set_xlim(0,tottal_d)
+    ax.set_xlim(0,tottal_d*2)
 # Параметры под графиком.
     plt.savefig(fname = f"attachment/images/notebook/{title_main}", bbox_inches = 'tight', dpi = 300)
     plt.show()
