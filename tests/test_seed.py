@@ -155,11 +155,11 @@ def test_equality_rng():
 
     p_t1 = signals.sinus(config1)
     e_t1 = signals.calculate_energy(p_t1, config1.time_vector)
-    noise1 = signals.noise(config1, config1.main_rng, e_t1)
+    noise1 = signals.noise(config1, config1.main_rng, e_t1, config1.snr)
 
     p_t2 = signals.sinus(config2)
     e_t2 = signals.calculate_energy(p_t2, config2.time_vector)
-    noise2 = signals.noise(config2, config2.main_rng, e_t2)
+    noise2 = signals.noise(config2, config2.main_rng, e_t2, config2.snr)
 
     assert np.array_equal(noise1, noise2)
 

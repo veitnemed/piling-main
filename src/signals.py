@@ -27,10 +27,10 @@ def calculate_energy(signal: np.ndarray, time_vector: np.ndarray):
 
 def noise(configs: SimpleNamespace, 
           rng: Generator, 
-          energy_signal: float) -> np.ndarray:
+          energy_signal: float,
+          snr: float) -> np.ndarray:
     """Генерация аддитивного белого гауссовского шума с нулевым средним."""
-    # Уровень шума определяется
-    sigma = noise_level(energy_signal, configs.snr, configs.duration_all)
+    sigma = noise_level(energy_signal, snr, configs.duration_all)
     return rng.normal(loc=0, scale=sigma, size=configs.N)
 
 
