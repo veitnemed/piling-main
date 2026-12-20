@@ -60,131 +60,6 @@ NAMING_DICT = {
 TYPE_SIGNALS = ["garmonic", "pulse"]
 
 
-def mean_vs_param(
-    dict_values: dict,
-    configuration: dict,
-    parametr_name: str,
-    parametr_values: np.ndarray | list,
-    delta_time: float = 0,
-    xlim: tuple | None = None,
-    ylim: tuple | None = None,
-    y_label: str = r"$\mathbb{E}[\varepsilon]$",
-    y_size: str = ", deg",
-    type_signal: str | None = None,
-    save: bool = False):
-    """График среднего значения ошибки оценки для нескольких методов."""
-
-    fig, ax = plt.subplots(1, 1, figsize=(14, 11))
-    fig.subplots_adjust(top=0.88, bottom=0.45)
-    if parametr_name == "target_phi":
-        parametr_values = np.degrees(parametr_values)
-
-    info_for_plots = []
-    for idx, (method, values) in enumerate(dict_values.items()):
-        values = np.asarray(values) * (180 / np.pi)
-        info_for_plots.append(
-            {
-                "method": method,
-                "stats": {
-                    "Max": np.max(values),
-                    "Min": np.min(values),
-                    "Mean": np.mean(values),
-                },
-            }
-        )
-        ax.plot(
-            parametr_values,
-            values,
-            color=COLORS[idx % len(COLORS)],
-            label=method,
-            linestyle=LINES[idx % len(LINES)],
-            linewidth=3,
-            marker=MARKERS[idx % len(MARKERS)],
-        )
-
-    ax.set_xlabel(XLABELS_DICT[parametr_name], fontsize=18)
-    ax.set_ylabel(y_label + y_size, fontsize=18)
-
-    fig.suptitle(
-        "Mean bearing error " + y_label + f" vs. {LABELS_DICT[parametr_name]}",
-        y=0.94,
-        va="center",
-        fontfamily="Times New Roman",
-        fontsize=22,
-    )
-    ax.grid(True)
-    if ylim is not None:
-        ax.set_ylim(
-            [value * (180 / np.pi) if value is not None else None for value in ylim]
-        )
-    if xlim is not None:
-        ax.set_xlim([value if value is not None else None for value in xlim])
-    ax.legend(fontsize=15)
-    # Параметры под графиком.
-    methods = ", ".join(dict_values)
-    info = ""
-    if type_signal is not None:
-        info += f"Signal type: {type_signal.replace('garmonic', 'harmonic')}\n"
-
-    if type_signal == "garmonic":
-        info += f"Signal frequency: {configuration['f0']} Hz\n"
-
-    if parametr_name != "R":
-        info += f"Array radius: {configuration['R']:.2f} m\n"
-    if parametr_name != "M":
-        info += f"Sensor count: {configuration['M']}\n"
-    if parametr_name != "snr":
-        info += f"SNR: {configuration['snr']} (linear)\n"
-    info += (
-        f"{NAMING_DICT[parametr_name]}: {parametr_values[0]:.2f} "
-        f"to {parametr_values[-1]:.2f} ({len(parametr_values)} points)\n"
-    )
-    info += f"Search angles: {len(configuration['source_vector'])}\n"
-    info += f"Noise realizations: {configuration['realisation_count']}\n"
-    info += f"Seed: {configuration['main_seed']}\n"
-    info += f"Computation time: {delta_time:.2f} s"
-
-    ax.text(
-        0,
-        -0.20,
-        info,
-        transform=ax.transAxes,
-        fontsize=14,
-        linespacing=1.5,
-        ha="left",
-        va="top",
-        bbox=dict(boxstyle="round", facecolor="none", alpha=1),
-        clip_on=False,
-    )
-    info2 = ""
-    for info_obj in info_for_plots:
-        info2 += (
-            info_obj["method"]
-            + ":\n"
-            + f"Max: {info_obj["stats"]["Max"]:.3f} deg\nMin: {info_obj["stats"]["Min"]:.3f} deg\nMean: {info_obj["stats"]["Mean"]:.3f} deg\n"
-        )
-
-    ax.text(
-        0.5,
-        -0.20,
-        info2,
-        transform=ax.transAxes,
-        fontsize=14,
-        linespacing=1.5,
-        ha="left",
-        va="top",
-        bbox=dict(boxstyle="round", facecolor="none", alpha=1),
-        clip_on=False,
-    )
-    if save is True:
-        plt.savefig(
-            fname=f"attachment/images/report/mean_{parametr_name}_{configuration['realisation_count']}",
-            bbox_inches="tight",
-            dpi=300,
-        )
-    return fig, ax
-
-
 def plotiting_vs(
     dict_values: dict,
     configuration: dict,
@@ -205,7 +80,6 @@ def plotiting_vs(
         y_label = r"$s_{\varepsilon}^{2}$"
         y_size = "deg$^2$"
         scale = (180 / np.pi) ** 2
-
     elif type_statistic == "standart diviation":
         y_label = r"$\sigma_{\varepsilon}$"
         y_size = "deg"
@@ -216,6 +90,10 @@ def plotiting_vs(
         y_label = r"$G$"
         y_size = "%"
         scale = 1
+    elif type_statistic == "ratio":
+          y_label = r""
+          y_size = ""
+          scale = 1
     else: 
         raise KeyError(f"Такой статистики нет")
 
@@ -253,7 +131,7 @@ def plotiting_vs(
     ax.set_ylabel(y_label + " " + y_size, fontsize=18)
 
     fig.suptitle(
-        title + " " + type_statistic + " " + y_label + f" vs. {LABELS_DICT[parametr_name]}",
+        title + " " + y_label + f" vs. {LABELS_DICT[parametr_name]}",
         y=0.94,
         va="center",
         fontfamily="Times New Roman",

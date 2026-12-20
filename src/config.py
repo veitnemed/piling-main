@@ -39,7 +39,7 @@ def deriveds_consts(comons: SimpleNamespace):
     )
 
 def derived_vectors(comons: SimpleNamespace):
-    SNR_VALUES = np.linspace(0.5, 10, 10)
+    SNR_VALUES = np.arange(0.1, 5, 0.1)
     
     return SimpleNamespace(
             time_vector = np.arange(comons.N) * (1 / comons.fs),

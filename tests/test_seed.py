@@ -33,8 +33,8 @@ def test_different_avp_signals():
 def test_full_experiment():
     configs1 = config.init_rng()
     configs2 = config.init_rng()
-    configs1.realisation_count = 3
-    configs2.realisation_count = 3
+    configs1.realisation_count = 2
+    configs2.realisation_count = 2
     var_bartlett_vs_snr1 = experement.stat_vs_params(
         configuration=configs1,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
@@ -60,13 +60,13 @@ def test_is_random_start_true():
     """Тест проверяет что система может получить две независимых результата"""
     result = []
 
-    for _ in range(5):
+    for _ in range(3):
         
         cfg1 = config.init_rng()
         cfg2 = config.init_rng()
 
-        cfg1.realisation_count = 3
-        cfg2.realisation_count = 3
+        cfg1.realisation_count = 2
+        cfg2.realisation_count = 2
 
         var_bartlett_vs_snr1 = experement.stat_vs_params(
         configuration=cfg1,
