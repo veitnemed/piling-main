@@ -158,33 +158,6 @@ def plotiting_vs(
     if type_signal == "garmonic":
         info += f"Signal frequency: {configuration['f0']} Hz\n"
 
-    if parametr_name != "R":
-        info += f"Array radius: {configuration['R']:.2f} m\n"
-    if parametr_name != "M":
-        info += f"Sensor count: {configuration['M']}\n"
-    if parametr_name != "snr":
-        info += f"SNR: {configuration['snr']} (linear)\n"
-    info += (
-        f"{NAMING_DICT[parametr_name]}: {parametr_values[0]:.2f} "
-        f"to {parametr_values[-1]:.2f} ({len(parametr_values)} points)\n"
-    )
-    info += f"Search angles: {len(configuration['source_vector'])}\n"
-    info += f"Noise realizations: {configuration['realisation_count']}\n"
-    info += f"Seed: {configuration['main_seed']}\n"
-    info += f"Computation time: {delta_time:.2f} s"
-
-    ax.text(
-        0,
-        -0.20,
-        info,
-        transform=ax.transAxes,
-        fontsize=14,
-        linespacing=1.5,
-        ha="left",
-        va="top",
-        bbox=dict(boxstyle="round", facecolor="none", alpha=1),  # noqa: C408
-        clip_on=False,
-    )
     info2 = ""
     for info_obj in info_for_plots:
         info2 += (
@@ -205,6 +178,7 @@ def plotiting_vs(
     #     bbox=dict(boxstyle="round", facecolor="none", alpha=1),
     #     clip_on=False,
     # )
+    table_for_plotting(configuration,parametr_name,delta_time)
     if save is True:
         plt.savefig(
             fname=f"attachment/images/report/var_{parametr_name}_{configuration['realisation_count']}",
@@ -213,8 +187,29 @@ def plotiting_vs(
         )
     return fig, ax
 
+def table_for_plotting(configuration, parametr_name, delta_time):
 
-def create_and_save_table(rows: list, columns: list, filename: str, save: bool = True):
+    info_rows = []
+    info_columns = ["Parametr", "Value", "Unit"]
+    info_rows.append(["Seed",f"{configuration['main_seed']}", " "])
+
+    if parametr_name != "R":
+        info_rows.append([ "Array radius", f" {configuration['R']:.2f} ","m"])
+    if parametr_name != "M":
+        info_rows.append([ "Sensor count", f" {configuration['M']:.0f}", " "])
+    if parametr_name != "snr":
+        info_rows.append([ "SNR", f" {configuration['snr']:.2f}", " "])
+    
+    # info_rows.append([ "Search angles:", f"{len(configuration['source_vector']):.0f}"," "])
+    info_rows.append([ "Noise realizations", f" {configuration['realisation_count']:.0f}", " "])
+    info_rows.append(["Compution time", f"{delta_time:.1f}", "s"])
+    create_and_save_table(rows=info_rows,
+                          columns=info_columns,
+                          filename="")
+
+    
+
+def create_and_save_table(rows: list, columns: list, filename: str, save: bool = False):
     """Таблица значений параметров графика"""
     fig, ax = plt.subplots(figsize=(4, 3))
     ax.axis("off")

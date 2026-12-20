@@ -24,14 +24,17 @@ def calculate_energy(signal: np.ndarray, time_vector: np.ndarray):
     return np.trapezoid(y=np.abs(signal) ** 2, x=time_vector)
 
 
+
+def noise(configs: SimpleNamespace, 
+          rng: Generator, 
+          energy_signal: float) -> np.ndarray:
+    """Генерация аддитивного белого гауссовского шума с нулевым средним."""
+    # Уровень шума определяется
+    sigma = noise_level(energy_signal, configs.snr, configs.duration_all)
+    return rng.normal(loc=0, scale=sigma, size=configs.N)
+
+
 def noise_level(energy_signal: np.ndarray, snr: float, duration_all: np.ndarray):
     """Расчёт СКО шума из отношения энергии сигнала к средней энергии шума."""
 
     return np.sqrt(energy_signal / (duration_all * snr))
-
-
-def noise(configs: SimpleNamespace, rng: Generator, energy_signal: float) -> np.ndarray:
-    """Генерация аддитивного белого гауссовского шума с нулевым средним."""
-
-    sigma = noise_level(energy_signal, configs.snr, configs.duration_all)
-    return rng.normal(loc=0, scale=sigma, size=configs.N)
