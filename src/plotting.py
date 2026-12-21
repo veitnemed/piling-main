@@ -2,7 +2,7 @@ import numpy as np
 from matplotlib import pyplot as plt
 import matplotlib.colors as mcolors
 import src.model as model
-
+from types import SimpleNamespace
 PI_AXIS = {
     "ticks": np.arange(9) * np.pi / 4,
     "labels": [
@@ -248,6 +248,8 @@ def config_table(
     configuration = dict(vars(configuration))
     def round_n(number, k):
         """Округление числа до n значящих цифр"""
+        if number == 0:
+            return 0
         return round(number, int(np.log10(1 / number)) + k)
 
     columns = ["Parameter", "Value"]
@@ -405,3 +407,13 @@ def show_pulses_single_plot(cfgs : list,
     plt.savefig(fname = f"attachment/images/notebook/{title_main}", bbox_inches = 'tight', dpi = 300)
     plt.show()
 
+
+def comon_plot(cfg: SimpleNamespace,
+               x_values: np.array,
+               y_values: np.array,
+               title: str = ""):
+    
+    fig, ax = plt.subplots(1, 1, figsize = cfg.fig_size)
+    ax.plot(y_values, x_values,linewidth=3)
+    ax.grid(True)
+   

@@ -27,13 +27,11 @@ def avp_signals(p_t: np.ndarray, configs: SimpleNamespace, energy_signal: float)
 
     s_t = p_t + signals.noise(configs, rngs[0], energy_signal, configs.signal_snr)
     
-    y0 = s_t + signals.noise(configs, rngs[1], energy_signal, configs.snr)  # Размер 1 x N.
+    y0 = s_t + signals.noise(configs, rngs[1], energy_signal, configs.snr_pressure)  # Размер 1 x N.
     y1 = s_t * np.cos(configs.target_phi) + signals.noise(
-        configs, rngs[2], energy_signal, configs.snr
-    )
+        configs, rngs[2], energy_signal, configs.snr_speed)
     y2 = s_t * np.sin(configs.target_phi) + signals.noise(
-        configs, rngs[3], energy_signal, configs.snr
-    )
+        configs, rngs[3], energy_signal, configs.snr_speed)
 
     return {"y0": y0, "y1": y1, "y2": y2}
 

@@ -2,6 +2,7 @@ import src.config as config
 import src.signals as signals
 import numpy as np
 
+
 def test_argument_snr_for_generate_noise():
     """Тест проверяет, что при генерации шума собственный snr из конфигурации не влияет на рассчет
     В стром дизайне моделирования рассчёт поймал бы ошибку деления на ноль"""
