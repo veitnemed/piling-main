@@ -12,6 +12,7 @@ def comon_consts():
 
 
             snr = 2,                            # ОТНОШЕНИЕ СИГНАЛ/ШУМ,
+            signal_snr = 2,                     # ОТНОШЕНИЕ ДЕТЕРМИНОВАННОГО СИГНАЛА К СВОИМ ВОЗМУЩЕНИЯМ
             M = 5,                              # КОЛИЧЕСТВО ДАТЧИКОВ
             R = 0.4,                            # РАДИУС РЕШЁТКИ АВП
             f0 = 40,                            # ЦЕНТРАЛЬНАЯ ЧАСТОТА ГАРМОНИЧЕСКОГО СИГНАЛА,
@@ -39,7 +40,7 @@ def deriveds_consts(comons: SimpleNamespace):
     )
 
 def derived_vectors(comons: SimpleNamespace):
-    SNR_VALUES = np.linspace(0.5, 10, 10)
+    SNR_VALUES = np.arange(0.1, 5.1,0.25)
     
     return SimpleNamespace(
             time_vector = np.arange(comons.N) * (1 / comons.fs),

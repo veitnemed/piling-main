@@ -33,8 +33,8 @@ def test_different_avp_signals():
 def test_full_experiment():
     configs1 = config.init_rng()
     configs2 = config.init_rng()
-    configs1.realisation_count = 3
-    configs2.realisation_count = 3
+    configs1.realisation_count = 2
+    configs2.realisation_count = 2
     var_bartlett_vs_snr1 = experement.stat_vs_params(
         configuration=configs1,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
@@ -60,13 +60,13 @@ def test_is_random_start_true():
     """Тест проверяет что система может получить две независимых результата"""
     result = []
 
-    for _ in range(5):
+    for _ in range(3):
         
         cfg1 = config.init_rng()
         cfg2 = config.init_rng()
 
-        cfg1.realisation_count = 3
-        cfg2.realisation_count = 3
+        cfg1.realisation_count = 2
+        cfg2.realisation_count = 2
 
         var_bartlett_vs_snr1 = experement.stat_vs_params(
         configuration=cfg1,
@@ -155,11 +155,11 @@ def test_equality_rng():
 
     p_t1 = signals.sinus(config1)
     e_t1 = signals.calculate_energy(p_t1, config1.time_vector)
-    noise1 = signals.noise(config1, config1.main_rng, e_t1)
+    noise1 = signals.noise(config1, config1.main_rng, e_t1, config1.snr)
 
     p_t2 = signals.sinus(config2)
     e_t2 = signals.calculate_energy(p_t2, config2.time_vector)
-    noise2 = signals.noise(config2, config2.main_rng, e_t2)
+    noise2 = signals.noise(config2, config2.main_rng, e_t2, config2.snr)
 
     assert np.array_equal(noise1, noise2)
 

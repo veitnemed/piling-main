@@ -3,4 +3,5 @@ __pycache__/
 .pytest_cache/
 /images/
 /attachment/images/
-/draft.ipynb
+/plan.txt
+/notebooks/test_code.ipynb

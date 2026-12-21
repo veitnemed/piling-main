@@ -22,18 +22,17 @@ def tau_array(cfg: SimpleNamespace) -> np.ndarray:
 def avp_signals(p_t: np.ndarray, configs: SimpleNamespace, energy_signal: float) -> dict:
     """Расчёт значений каналов y0, y1, y2 для АВП."""
 
-    child_seeds = configs.main_rng.bit_generator.seed_seq.spawn(3)
+    child_seeds = configs.main_rng.bit_generator.seed_seq.spawn(4)
+    rngs = [np.random.default_rng(child_seeds[idx]) for idx in range(4)]
 
-    rng1 = np.random.default_rng(child_seeds[0])
-    rng2 = np.random.default_rng(child_seeds[1])
-    rng3 = np.random.default_rng(child_seeds[2])
-
-    y0 = p_t + signals.noise(configs, rng1, energy_signal)  # Размер 1 x N.
-    y1 = p_t * np.cos(configs.target_phi) + signals.noise(
-        configs, rng2, energy_signal
+    s_t = p_t + signals.noise(configs, rngs[0], energy_signal, configs.signal_snr)
+    
+    y0 = s_t + signals.noise(configs, rngs[1], energy_signal, configs.snr)  # Размер 1 x N.
+    y1 = s_t * np.cos(configs.target_phi) + signals.noise(
+        configs, rngs[2], energy_signal, configs.snr
     )
-    y2 = p_t * np.sin(configs.target_phi) + signals.noise(
-        configs, rng3, energy_signal
+    y2 = s_t * np.sin(configs.target_phi) + signals.noise(
+        configs, rngs[3], energy_signal, configs.snr
     )
 
     return {"y0": y0, "y1": y1, "y2": y2}
