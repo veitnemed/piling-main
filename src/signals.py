@@ -36,6 +36,8 @@ def noise(configs: SimpleNamespace,
 
 def noise_level(energy_signal: np.ndarray, snr: float, duration_all: np.ndarray):
     """Расчёт СКО шума из отношения энергии сигнала к средней энергии шума."""
-    if snr == None:
+    if snr == np.inf:
         return 0
+    if snr == 0:
+        raise ValueError(f"")
     return np.sqrt(energy_signal / (duration_all * snr))

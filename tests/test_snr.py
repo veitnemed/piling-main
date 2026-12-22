@@ -3,15 +3,11 @@ import src.signals as signals
 import numpy as np
 
 
-def test_argument_snr_for_generate_noise():
-    """Тест проверяет, что при генерации шума собственный snr из конфигурации не влияет на рассчет
-    В стром дизайне моделирования рассчёт поймал бы ошибку деления на ноль"""
+def test_inf_snr():
+    """Тест проверяет кооректность обработки случая snr = inf
+    В данном случае шум должен быть нулевой"""
 
     cfg = config.init_rng()
-    local_snr = 1
-    global_snr = 0
-
-    cfg.snr = global_snr
     energy_signal = 1
 
     child_seeds = cfg.main_rng.bit_generator.seed_seq.spawn(1)
@@ -20,7 +16,8 @@ def test_argument_snr_for_generate_noise():
     noise = signals.noise(configs = cfg,
                                 rng = rng,
                                 energy_signal = energy_signal,
-                                snr = local_snr)                                
-
-    assert np.var(noise, ddof = 1) > 0
-                  
+                                snr = np.inf)                                
+  
+    assert all([n == 0 for n in noise])
+                               
+    
