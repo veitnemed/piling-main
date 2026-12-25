@@ -8,7 +8,7 @@ def comon_consts():
             fs = 8800,                          # ЧАСТОТА ДИСКРЕТИЗАЦИИ,
             N = 10000,                          # КОЛИЧЕСТВО ОТСЧЁТОВ,
             dphi = 0.001,                       # Шаг поиска угла 0.0003, 
-            main_seed = 1,                      # НАЧАЛЬНОЕ СОСТОЯНИЕ ГЕНЕРАТОРА СЛУЧАЙНЫХ ЧИСЕЛ
+            seed = 1,                      # НАЧАЛЬНОЕ СОСТОЯНИЕ ГЕНЕРАТОРА СЛУЧАЙНЫХ ЧИСЕЛ
             snr = 2,                            # ОТНОШЕНИЕ СИГНАЛ/ШУМ,
             signal_snr = 2,                     # ОТНОШЕНИЕ ДЕТЕРМИНОВАННОГО СИГНАЛА К СВОИМ ВОЗМУЩЕНИЯМ
             snr_pressure = 2,                   # ОТНОШЕНИЕ ДЕТЕРМИНОВАННОГО СИГНАЛА В КАНАЛЕ ДАВЛЕНИЯ
@@ -59,7 +59,7 @@ def derived_vectors(comons: SimpleNamespace):
             athimuths_values = np.linspace(0, 2 * np.pi, 9, endpoint=True),
             freq_values = np.linspace(1, 100, 25),
             duration_values = list(np.linspace(0.0001, 0.001, 40))[::-1],
-            main_rng=np.random.default_rng(comons.main_seed))
+            rng=np.random.default_rng(comons.seed))
 
 
 def create_parameters_config() -> SimpleNamespace:
@@ -75,13 +75,13 @@ def create_parameters_config() -> SimpleNamespace:
         **vars(vectors)
     )
 
-def update_sns(full_config: SimpleNamespace):
+def update_sns(cfg: SimpleNamespace):
 
 
     comons = comon_consts()
     # Выделяем из общего конфига конфигурацию независмых паарметров 
     for key in vars(comons).keys():
-        setattr(comons, key, getattr(full_config, key))
+        setattr(comons, key, getattr(cfg, key))
 
     # Затем собираем новый полный конфиг 
     derived = deriveds_consts(comons)
@@ -94,7 +94,7 @@ def update_sns(full_config: SimpleNamespace):
     )
 
     # Восстанввливаем сосстояние генератора 
-    result.main_rng = full_config.main_rng
+    result.rng = cfg.rng
     
     return result
     
@@ -104,29 +104,29 @@ def update_sns(full_config: SimpleNamespace):
 # ========================
 
 
-def init_rng(main_seed: int = comon_consts().main_seed):
+def init_rng(seed: int = comon_consts().seed):
     """Инциализация стартового конфига"""
 
     parametrs = create_parameters_config()
-    parametrs.main_rng = np.random.default_rng(main_seed)
-    parametrs.main_seed = main_seed
+    parametrs.rng = np.random.default_rng(seed)
+    parametrs.seed = seed
     return parametrs
 
 
-def restart_rng(configs: SimpleNamespace) -> SimpleNamespace:
+def restart_rng(cfg: SimpleNamespace) -> SimpleNamespace:
     """Сброс генератора"""
     import copy
 
-    new_config = copy.deepcopy(configs)
-    new_config.main_rng = np.random.default_rng(new_config.main_seed)
+    new_config = copy.deepcopy(cfg)
+    new_config.rng = np.random.default_rng(new_config.seed)
     return new_config
 
 
-def shake_rng(configs: SimpleNamespace) -> SimpleNamespace:
+def shake_rng(cfg: SimpleNamespace) -> SimpleNamespace:
     """Случайное значение генератора"""
     import copy
 
-    new_config = copy.deepcopy(configs)
-    new_config.main_seed = np.random.randint(1,1e6)
-    new_config.main_rng = np.random.default_rng(new_config.main_seed)
+    new_config = copy.deepcopy(cfg)
+    new_config.seed = np.random.randint(1,1e6)
+    new_config.rng = np.random.default_rng(new_config.seed)
     return new_config

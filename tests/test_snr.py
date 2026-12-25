@@ -10,12 +10,12 @@ def test_inf_snr():
     cfg = config.init_rng()
     energy_signal = 1
 
-    child_seeds = cfg.main_rng.bit_generator.seed_seq.spawn(1)
+    child_seeds = cfg.rng.bit_generator.seed_seq.spawn(1)
     rng = np.random.default_rng(child_seeds[0])
 
-    noise = signals.noise(configs = cfg,
+    noise = signals.noise(cfg = cfg,
                                 rng = rng,
-                                energy_signal = energy_signal,
+                                signal_energy = energy_signal,
                                 snr = np.inf)                                
   
     assert all([n == 0 for n in noise])

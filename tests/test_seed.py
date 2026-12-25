@@ -36,21 +36,21 @@ def test_full_experiment():
     configs1.realisation_count = 2
     configs2.realisation_count = 2
     var_bartlett_vs_snr1 = experement.stat_vs_params(
-        configuration=configs1,
+        cfg=configs1,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
-        parametr_name="snr",
+        param_name="snr",
         steering_func=steerings.approx_steering_matrix,
-        parametr_values=configs1.snr_values,
+        param_values=configs1.snr_values,
     )
 
     var_bartlett_vs_snr2 = experement.stat_vs_params(
-        configuration=configs2,
+        cfg=configs2,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
-        parametr_name="snr",
+        param_name="snr",
         steering_func=steerings.approx_steering_matrix,
-        parametr_values=configs2.snr_values,
+        param_values=configs2.snr_values,
     )
     assert np.array_equal(var_bartlett_vs_snr1, var_bartlett_vs_snr2) is True
 
@@ -69,23 +69,23 @@ def test_is_random_start_true():
         cfg2.realisation_count = 3
 
         var_bartlett_vs_snr1 = experement.stat_vs_params(
-        configuration=cfg1,
+        cfg=cfg1,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
-        parametr_name="snr",
+        param_name="snr",
         steering_func=steerings.approx_steering_matrix,
-        parametr_values=cfg1.snr_values,
-        is_random_start = True 
+        param_values=cfg1.snr_values,
+        randomize_seed = True 
     )
 
     var_bartlett_vs_snr2 = experement.stat_vs_params(
-        configuration=cfg2,
+        cfg=cfg2,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
-        parametr_name="snr",
+        param_name="snr",
         steering_func=steerings.approx_steering_matrix,
-        parametr_values=cfg2.snr_values,
-        is_random_start = True
+        param_values=cfg2.snr_values,
+        randomize_seed = True
     )
     result.append(np.array_equal(var_bartlett_vs_snr1, var_bartlett_vs_snr2) is False)
     assert any(result)
@@ -97,20 +97,20 @@ def test_is_crn_false():
 
 
  
-    cfg = config.init_rng(main_seed=42)
+    cfg = config.init_rng(seed=42)
     snr_values_test = [0.001]*10
     cfg.realisation_count = 3
     
     
     result = experement.stat_vs_params(
-        configuration=cfg,
+        cfg=cfg,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
-        parametr_name="snr",
+        param_name="snr",
         steering_func=steerings.approx_steering_matrix,
-        parametr_values=snr_values_test,
-        is_random_start = False,
-        is_CRN = False
+        param_values=snr_values_test,
+        randomize_seed = False,
+        use_crn = False
     )
 
 
@@ -124,20 +124,20 @@ def test_is_crn_true():
 
 
  
-    cfg = config.init_rng(main_seed=42)
+    cfg = config.init_rng(seed=42)
     snr_values_test = [0.001]*10
     cfg.realisation_count = 3
     
     
     result = experement.stat_vs_params(
-        configuration=cfg,
+        cfg=cfg,
         pseudospectrum_func=pseudospectrum.approx_bartlett,
         signal_func=signals.sinus,
-        parametr_name="snr",
+        param_name="snr",
         steering_func=steerings.approx_steering_matrix,
-        parametr_values=snr_values_test,
-        is_random_start = False,
-        is_CRN = True
+        param_values=snr_values_test,
+        randomize_seed = False,
+        use_crn = True
     )
 
 
@@ -155,11 +155,11 @@ def test_equality_rng():
 
     p_t1 = signals.sinus(config1)
     e_t1 = signals.calculate_energy(p_t1, config1.time_vector)
-    noise1 = signals.noise(config1, config1.main_rng, e_t1, config1.snr)
+    noise1 = signals.noise(config1, config1.rng, e_t1, config1.snr)
 
     p_t2 = signals.sinus(config2)
     e_t2 = signals.calculate_energy(p_t2, config2.time_vector)
-    noise2 = signals.noise(config2, config2.main_rng, e_t2, config2.snr)
+    noise2 = signals.noise(config2, config2.rng, e_t2, config2.snr)
 
     assert np.array_equal(noise1, noise2)
 
@@ -173,7 +173,7 @@ def test_shake_rng():
     shake_configs1 = config.shake_rng(configs)
     shake_configs2 = config.shake_rng(configs)
 
-    assert shake_configs1.main_seed != shake_configs2.main_seed
+    assert shake_configs1.seed != shake_configs2.seed
 
 
         

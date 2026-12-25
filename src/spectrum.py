@@ -25,15 +25,15 @@ def ifft(spectrum: np.ndarray) -> np.ndarray:
     return np.real(complex_signal_back)
 
 
-def f_rms(spectrum: np.ndarray, configs: SimpleNamespace):
+def f_rms(spectrum: np.ndarray, cfg: SimpleNamespace):
     "Расчёт среднеквадратической эффективной частоты."
     return np.abs(
         np.sqrt(
             np.trapezoid(
-                y=(configs.freq_vector * np.abs(spectrum)) ** 2,
-                x=configs.freq_vector,
+                y=(cfg.freq_vector * np.abs(spectrum)) ** 2,
+                x=cfg.freq_vector,
             )
-            / (np.trapezoid(y=np.abs(spectrum) ** 2, x=configs.freq_vector))
+            / (np.trapezoid(y=np.abs(spectrum) ** 2, x=cfg.freq_vector))
         )
     )
 
@@ -51,7 +51,7 @@ def spectrum_energy(spectrum: np.ndarray):
     return np.sum(np.abs(spectrum) ** 2)
 
 
-def spectrum_SNR(signal, noise, freq_vector, f):
+def spectrum_SNR(signal, noise, freq_vector, cutoff_freq):
 
     spectrum_signal = fft(signal)
     spectrum_noise = fft(noise)
@@ -61,7 +61,7 @@ def spectrum_SNR(signal, noise, freq_vector, f):
     ):
         raise ValueError("Все входные массивы должны быть одинаковой длины")
 
-    mask = np.abs(freq_vector) >= f
+    mask = np.abs(freq_vector) >= cutoff_freq
     cut_signal = spectrum_signal[mask]
     cut_noise = spectrum_noise[mask]
 
@@ -86,12 +86,12 @@ def cut_signal(signal: np.ndarray, bandwidth: float, fs: float) -> np.ndarray:
     return back_signal
 
 
-def f_99(freq_vector: np.ndarray, freq_signal: np.ndarray):
+def f_99(freq_vector: np.ndarray, spectrum: np.ndarray):
     """Расчёт односторонней ширины спектра, сохраняющей 99 % энергии.
     Полная ширина полосы фильтрации равна 2*B.
     """
 
-    power = np.abs(freq_signal) ** 2
+    power = np.abs(spectrum) ** 2
     order = np.argsort(np.abs(freq_vector))
     energy_1 = np.cumsum(power[order])
     energy_1 /= energy_1[-1]

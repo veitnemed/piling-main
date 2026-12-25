@@ -21,7 +21,7 @@ def test_calculate_mean_athimus():
     for phi in ( np.pi / 4, 3 * np.pi / 4, 5 * np.pi / 4, 7 * np.pi / 4, -np.pi/4):
         cfg.target_phi = phi
     
-        averge = experement.averge_est(configuration=cfg,
+        averge = experement.averge_est(cfg=cfg,
                                    steering_matrix=steerings.complex_steering_matrix(cfg),
                                    pseudospectrum_func=pseudospectrum.exact_bartlett,
                                    signal_func=signals.sinus)

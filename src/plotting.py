@@ -61,38 +61,38 @@ TYPE_SIGNALS = ["garmonic", "pulse"]
 
 
 def plotiting_vs(
-    dict_values: dict,
-    configuration: dict,
-    parametr_name: str,
-    parametr_values: np.ndarray | list,
-    delta_time: float = 0,
+    results: dict,
+    cfg: dict,
+    param_name: str,
+    param_values: np.ndarray | list,
+    elapsed_time: float = 0,
     xlim: tuple = None,
     ylim: tuple = None,
     title: str = "Bearing error",
-    y_label: str = r"$s_{\varepsilon}^{2}$",
-    y_size: str = r", deg$^2$",
-    type_signal: str = None,
+    ylabel: str = r"$s_{\varepsilon}^{2}$",
+    y_unit: str = r", deg$^2$",
+    signal_type: str = None,
     save: bool = False,
-    type_statistic: str = "variance"
+    stat_type: str = "variance"
 ):  
     scale = (180 / np.pi)
-    if type_statistic == "variance":
-        y_label = r"$s_{\varepsilon}^{2}$"
-        y_size = "deg$^2$"
+    if stat_type == "variance":
+        ylabel = r"$s_{\varepsilon}^{2}$"
+        y_unit = "deg$^2$"
         scale = (180 / np.pi) ** 2
-    elif type_statistic == "standart diviation":
-        y_label = r"$\sigma_{\varepsilon}$"
-        y_size = "deg"
-    elif type_statistic == "mean":
-        y_label = r"$\mathbb{E}[\varepsilon]$"
-        y_size = "deg"
-    elif type_statistic == "precent":
-        y_label = r"$G$"
-        y_size = "%"
+    elif stat_type == "standart diviation":
+        ylabel = r"$\sigma_{\varepsilon}$"
+        y_unit = "deg"
+    elif stat_type == "mean":
+        ylabel = r"$\mathbb{E}[\varepsilon]$"
+        y_unit = "deg"
+    elif stat_type == "precent":
+        ylabel = r"$G$"
+        y_unit = "%"
         scale = 1
-    elif type_statistic == "ratio":
-          y_label = r""
-          y_size = ""
+    elif stat_type == "ratio":
+          ylabel = r""
+          y_unit = ""
           scale = 1
     else: 
         raise KeyError(f"Такой статистики нет")
@@ -101,11 +101,11 @@ def plotiting_vs(
 
     fig, ax = plt.subplots(1, 1, figsize=(14, 11))
     fig.subplots_adjust(top=0.88, bottom=0.45)
-    if parametr_name == "target_phi":
-        parametr_values = np.degrees(parametr_values)
+    if param_name == "target_phi":
+        param_values = np.degrees(param_values)
 
     info_for_plots = []
-    for idx, (method, values) in enumerate(dict_values.items()):
+    for idx, (method, values) in enumerate(results.items()):
         values = np.asarray(values) * scale
         info_for_plots.append(
             {
@@ -118,7 +118,7 @@ def plotiting_vs(
             }
         )
         ax.plot(
-            parametr_values,
+            param_values,
             values,
             color=COLORS[idx % len(COLORS)],
             label=method,
@@ -127,11 +127,11 @@ def plotiting_vs(
             marker=MARKERS[idx % len(MARKERS)],
         )
 
-    ax.set_xlabel(XLABELS_DICT[parametr_name], fontsize=18)
-    ax.set_ylabel(y_label + " " + y_size, fontsize=18)
+    ax.set_xlabel(XLABELS_DICT[param_name], fontsize=18)
+    ax.set_ylabel(ylabel + " " + y_unit, fontsize=18)
 
     fig.suptitle(
-        title + " " + y_label + f" vs. {LABELS_DICT[parametr_name]}",
+        title + " " + ylabel + f" vs. {LABELS_DICT[param_name]}",
         y=0.94,
         va="center",
         fontfamily="Times New Roman",
@@ -149,14 +149,14 @@ def plotiting_vs(
         ax.set_xlim([value if value is not None else None for value in xlim])
     ax.legend(fontsize=15)
     # Параметры под графиком.
-    methods = ", ".join(dict_values)
-    configuration = dict(vars(configuration))
+    methods = ", ".join(results)
+    cfg = dict(vars(cfg))
     info = ""
-    if type_signal is not None:
-        info += f"Signal type: {type_signal.replace('garmonic', 'harmonic')}\n"
+    if signal_type is not None:
+        info += f"Signal type: {signal_type.replace('garmonic', 'harmonic')}\n"
 
-    if type_signal == "garmonic":
-        info += f"Signal frequency: {configuration['f0']} Hz\n"
+    if signal_type == "garmonic":
+        info += f"Signal frequency: {cfg['f0']} Hz\n"
 
     info2 = ""
     for info_obj in info_for_plots:
@@ -178,31 +178,31 @@ def plotiting_vs(
     #     bbox=dict(boxstyle="round", facecolor="none", alpha=1),
     #     clip_on=False,
     # )
-    table_for_plotting(configuration,parametr_name,delta_time)
+    table_for_plotting(cfg,param_name,elapsed_time)
     if save is True:
         plt.savefig(
-            fname=f"attachment/images/report/var_{parametr_name}_{configuration['realisation_count']}",
+            fname=f"attachment/images/report/var_{param_name}_{cfg['realisation_count']}",
             bbox_inches="tight",
             dpi=300,
         )
     return fig, ax
 
-def table_for_plotting(configuration, parametr_name, delta_time):
+def table_for_plotting(params, param_name, elapsed_time):
 
     info_rows = []
     info_columns = ["Parametr", "Value", "Unit"]
-    info_rows.append(["Seed",f"{configuration['main_seed']}", " "])
+    info_rows.append(["Seed",f"{params['seed']}", " "])
 
-    if parametr_name != "R":
-        info_rows.append([ "Array radius", f" {configuration['R']:.2f} ","m"])
-    if parametr_name != "M":
-        info_rows.append([ "Sensor count", f" {configuration['M']:.0f}", " "])
-    if parametr_name != "snr":
-        info_rows.append([ "SNR", f" {configuration['snr']:.2f}", " "])
+    if param_name != "R":
+        info_rows.append([ "Array radius", f" {params['R']:.2f} ","m"])
+    if param_name != "M":
+        info_rows.append([ "Sensor count", f" {params['M']:.0f}", " "])
+    if param_name != "snr":
+        info_rows.append([ "SNR", f" {params['snr']:.2f}", " "])
     
     # info_rows.append([ "Search angles:", f"{len(configuration['source_vector']):.0f}"," "])
-    info_rows.append([ "Noise realizations", f" {configuration['realisation_count']:.0f}", " "])
-    info_rows.append(["Compution time", f"{delta_time:.1f}", "s"])
+    info_rows.append([ "Noise realizations", f" {params['realisation_count']:.0f}", " "])
+    info_rows.append(["Compution time", f"{elapsed_time:.1f}", "s"])
     create_and_save_table(rows=info_rows,
                           columns=info_columns,
                           filename="")
@@ -240,24 +240,24 @@ def create_and_save_table(rows: list, columns: list, filename: str, save: bool =
 
 
 def config_table(
-    configuration: np.ndarray,
-    range_table: tuple  = (None, None)):
+    cfg: np.ndarray,
+    row_range: tuple  = (None, None)):
     """Таблица значений параметров графика"""
     from datetime import datetime
 
-    configuration = dict(vars(configuration))
-    def round_n(number, k):
+    cfg = dict(vars(cfg))
+    def round_n(value, precision):
         """Округление числа до n значящих цифр"""
-        if number == 0:
+        if value == 0:
             return 0
-        return round(number, int(np.log10(1 / number)) + k)
+        return round(value, int(np.log10(1 / value)) + precision)
 
     columns = ["Parameter", "Value"]
-    r1, r2 = range_table
+    r1, r2 = row_range
 
     rows = [
         [key, round_n(value, 2)]
-        for key, value in sorted(configuration.items())[r1:r2] 
+        for key, value in sorted(cfg.items())[r1:r2] 
         if isinstance(value, (int, float, np.integer, np.floating))
         and not isinstance(value, (bool, np.bool_))
     ]
@@ -376,7 +376,7 @@ def show_geometry_avp(cfg: dict):
 
 def show_pulses_single_plot(cfgs : list,
                             signal_func,
-                            is_conistently: bool = False ):
+                            arrange_sequentially: bool = False ):
     
     title_main = "Lorenth pulses"
     fig, ax = plt.subplots(1, 1, figsize = cfgs[0].fig_size)
@@ -385,7 +385,7 @@ def show_pulses_single_plot(cfgs : list,
     
     for idx, cfg in enumerate(cfgs):
         d = cfg.duration_pulse
-        if is_conistently is True:
+        if arrange_sequentially is True:
             cfg.center_pulse = tottal_d + 2*d
             tottal_d += 2*d 
         pulse = signal_func(cfg)
