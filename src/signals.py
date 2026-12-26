@@ -3,11 +3,6 @@ from types import SimpleNamespace
 import numpy as np
 from numpy.random import Generator
 
-def select_range(signal: np.ndarray,
-                 start_idx: int,
-                 end_idx: int):
-    return signal[start_idx,end_idx]
-
 
 def shift_signal(signal_all: np.array,
                  cfg: SimpleNamespace,
