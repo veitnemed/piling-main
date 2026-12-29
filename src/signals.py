@@ -13,7 +13,7 @@ def shift_signal(signal_all: np.array,
     samples_count = shift // cfg.dt # Задеркжка в отсчётах
     last_idx = len(cfg.time_vector) - 1
 
-    return signal_all[samples_count: last_idx + samples_count]
+    return signal_all[samples_count-shift: last_idx - shift + samples_count]
 
 
 
@@ -22,7 +22,7 @@ def lorenth(cfg: SimpleNamespace) -> np.ndarray:
     tau = cfg.duration_pulse
     return cfg.p_max * (
         tau**2
-        / (tau**2 + (cfg.time_vector - cfg.center_pulse) ** 2)
+        / (tau**2 + (cfg.time_vector - cfg.center_pulse*cfg.dt) ** 2)
     )
 
 def sinus(cfg: SimpleNamespace) -> np.ndarray:

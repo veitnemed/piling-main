@@ -35,9 +35,9 @@ def deriveds_consts(comons: SimpleNamespace):
     return SimpleNamespace(
         dt = 1 / comons.fs,
         duration_all = (comons.N - 1) * (1 / comons.fs),
-        center_pulse = (comons.N - 1) * (1 / comons.fs) / 2,
+        center_pulse = (comons.N - 1) / 2,
         amount_phi = int(2 * np.pi / comons.dphi)
-    )
+    )   
 
 def derived_vectors(comons: SimpleNamespace):
     SNR_VALUES = np.arange(0.1, 5.1,0.25)
