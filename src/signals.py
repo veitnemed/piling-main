@@ -26,7 +26,7 @@ def lorenth(cfg: SimpleNamespace) -> np.ndarray:
     )
 
 def sinus(cfg: SimpleNamespace) -> np.ndarray:
-    """Расчёт гармонического сигнала в каждый момент времени."""
+    """Расчёт гармонического сигнала в каждый момент в2ремени."""
 
     return cfg.A * np.sin(
         cfg.time_vector * (2 * np.pi * cfg.f0)
