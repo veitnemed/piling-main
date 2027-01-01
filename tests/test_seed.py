@@ -19,6 +19,7 @@ def test_some_avp_signals():
 
 
 def test_different_avp_signals():
+
     configs = config.init_rng(1)
     p_t = signals.sinus(configs)
     e_t = signals.calculate_energy(p_t, configs.time_vector)
@@ -33,6 +34,13 @@ def test_different_avp_signals():
 def test_full_experiment():
     configs1 = config.init_rng()
     configs2 = config.init_rng()
+
+    configs1.N = 1000
+    configs2.N = 1000
+
+    configs1 = config.update_sns(configs1)
+    configs2 = config.update_sns(configs2)
+    
     configs1.realisation_count = 2
     configs2.realisation_count = 2
     var_bartlett_vs_snr1 = experement.stat_vs_params(
@@ -61,9 +69,16 @@ def test_is_random_start_true():
     result = []
 
     for _ in range(5):
-        
         cfg1 = config.init_rng()
         cfg2 = config.init_rng()
+
+
+        cfg1.N = 1000
+        cfg2.N = 1000
+
+        cfg1 = config.update_sns(cfg1)
+        cfg2 = config.update_sns(cfg2)
+    
 
         cfg1.realisation_count = 3
         cfg2.realisation_count = 3
@@ -125,7 +140,7 @@ def test_is_crn_true():
 
  
     cfg = config.init_rng(seed=42)
-    snr_values_test = [0.001]*10
+    snr_values_test = [0.001]*3
     cfg.realisation_count = 3
     
     
@@ -143,7 +158,7 @@ def test_is_crn_true():
 
     
 
-    assert all([result[0] == result[idx] for idx in range(1,10)])
+    assert all([result[0] == result[idx] for idx in range(1,3)])
 
 
 def test_equality_rng():

@@ -1,19 +1,44 @@
 from types import SimpleNamespace
-
+from collections.abc import Callable
 import numpy as np
 from numpy.random import Generator
+from copy import deepcopy
+import src.config as config
 
+def extended_signal(cfg: SimpleNamespace,
+                    siganl_func: Callable) -> np.ndarray:
+    """
+    Генрация детерменированного сигнала (lorentz/sinus) c запасом отсчётов по краям
 
-def shift_signal(signal_all: np.array,
-                 cfg: SimpleNamespace,
-                 shift: float):
-    """На вход пердается сгененрированный сигнал с запасом отсчётов
-    Задержка переводится в количество целых отсчётов"""
+    На вход пеоедается функция для генрации сигнала (lorentz/sinus) 
+    Возвращает функцию с запасом по отсчётамj
+    """
     
-    samples_count = shift // cfg.dt # Задеркжка в отсчётах
-    last_idx = len(cfg.time_vector) - 1
+    cfg = deepcopy(cfg)
+    max_tau = cfg.R / cfg.c
+    extra_samples = int(max_tau // cfg.dt)
+    cfg.N = cfg.N + 2 * extra_samples
+    cfg = config.update_sns(cfg)
 
-    return signal_all[samples_count-shift: last_idx - shift + samples_count]
+    return siganl_func(cfg)
+
+def shift_signal(cfg: SimpleNamespace,
+                 extended_signal: np.ndarray,
+                 delay: float) -> np.ndarray:
+    """
+    Функция сдвигает сигнал во времени
+    
+    На вход пердается extended_signal с запасом отсчётов 
+    Задержка переводится в количество целых отсчётов
+    Возвращает сигнал на отсчётах окна наблюдения
+    """
+    
+    delay_samples = delay // cfg.dt # Задеркжка в отсчётах
+    window_size = cfg.N_ - 1 
+
+    x1 = delay_samples - delay
+    x2 = x1 + window_size
+    return extended_signal[x1:x2] # Берем срез по индексам длиною окна наблюдения
 
 
 

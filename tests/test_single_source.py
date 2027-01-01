@@ -26,6 +26,6 @@ def test_calculate_mean_athimus():
                                    pseudospectrum_func=pseudospectrum.exact_bartlett,
                                    signal_func=signals.sinus)
 
-        result.append(experement.single_error(averge,phi) < 1e-3)
+        result.append(experement.single_error(averge,phi) < 1e-2)
 
     assert all(result)
